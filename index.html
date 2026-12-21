@@ -1,0 +1,1960 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tünel: Kelime Kaçışı</title>
+<meta name="claude:search" content="Kelime nadirliği ve hapishaneden kaçış oyunu. Kategori, tur sayısı ve hırsız seçilir; 30 saniyede cevap yazdıkça karakter hücrenin altından toprak katmanlarına tünel kazar. Nadir cevaplar daha çok puan ve metre getirir. Kelime oyunu, kazı oyunu, hızlı yazma yarışması.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;600;800;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#22150e;--panel:#33221a;--panel2:#40291e;--ink:#f7ead6;--mute:#c9b39a;--acc:#ff6b2c;--gold:#ffd23f;--bad:#ff5a5a}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Rubik,system-ui,sans-serif;overflow:hidden;-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+h1,h2,h3{line-height:1.05;margin:0}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+#setup{height:100dvh;overflow:auto;background:radial-gradient(120% 80% at 50% 0%,#4a2d1d 0%,var(--bg) 60%);padding:24px 16px 40px}
+.wrap{max-width:1040px;margin:0 auto}
+.brand{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:20px}
+.brand h1{font-size:clamp(34px,7vw,56px);font-weight:900;letter-spacing:-.02em}
+.brand h1 span{color:var(--acc)}
+.brand p{margin:6px 0 0;color:var(--mute);max-width:52ch}
+.steps{display:flex;gap:8px}
+.steps b{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--panel);color:var(--mute);font-weight:800}
+.steps b.on{background:var(--acc);color:#2a1208}
+.steps b.done{background:#7a4a2c;color:var(--ink)}
+.step h2{font-size:clamp(22px,4vw,30px);margin:8px 0 14px}
+.cats{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr));gap:12px}
+.cat{text-align:left;background:var(--panel);border:2px solid transparent;border-radius:16px;padding:16px;min-height:112px;display:flex;flex-direction:column;gap:6px;position:relative;overflow:hidden;transition:transform .15s,border-color .15s}
+.cat:hover{transform:translateY(-3px);border-color:var(--c)}
+.cat::after{content:"";position:absolute;right:-24px;bottom:-24px;width:90px;height:90px;border-radius:50%;background:var(--c);opacity:.22}
+.cat strong{font-size:19px;font-weight:800;line-height:1.15}
+.cat small{color:var(--mute);font-size:14px}
+.cat i{font-style:normal;font-size:13px;color:var(--c);font-weight:600}
+.rounds{display:flex;flex-wrap:wrap;gap:10px}
+.rounds button{width:58px;height:58px;border-radius:14px;border:2px solid #5b3a28;background:var(--panel);font-size:22px;font-weight:800}
+.rounds button.on{background:var(--acc);border-color:var(--acc);color:#2a1208}
+.chars{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.char{background:var(--panel);border:3px solid transparent;border-radius:18px;padding:10px;display:flex;flex-direction:column;align-items:center;gap:4px}
+.char.on{border-color:var(--acc);background:var(--panel2)}
+.char canvas{width:100%;aspect-ratio:3/4;border-radius:12px;display:block}
+.char strong{font-size:18px}
+.char small{color:var(--mute);font-size:13px;text-align:center;line-height:1.3}
+.row{display:flex;gap:10px;margin-top:20px;flex-wrap:wrap}
+.btn{border:0;border-radius:14px;padding:14px 22px;font-weight:800;font-size:17px;min-height:48px;background:var(--panel2)}
+.btn.main{background:var(--acc);color:#2a1208}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.sel{color:var(--mute);margin:0 0 12px}
+.sel b{color:var(--ink)}
+.racebox{margin-top:22px;background:var(--panel);border-radius:18px;padding:16px;border:2px dashed #6b442e}
+.racebox h3{font-size:20px;margin-bottom:6px}
+#races{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:8px;margin-bottom:10px}
+.race{text-align:left;background:var(--panel2);border:2px solid var(--acc);border-radius:14px;padding:10px 12px;display:flex;flex-direction:column}
+.race:disabled{opacity:.5;border-color:#6b442e}
+.race span{color:var(--mute);font-size:14px}.race i{font-style:normal;font-size:13px;color:var(--gold);font-weight:600}
+#codef{display:flex;gap:8px}#codef[hidden]{display:none}
+#codein,#pname{font:inherit;font-size:17px;padding:10px 14px;border-radius:12px;border:2px solid #5b3a28;background:#160d08;color:var(--ink);min-height:48px;text-transform:none}
+#codein{width:9em;text-transform:uppercase;letter-spacing:.2em;font-weight:800}
+.pn{display:flex;flex-direction:column;gap:6px;margin-top:14px;color:var(--mute);font-weight:600;max-width:360px}
+.btn.race2{background:var(--gold);color:#2a1208}
+.board{list-style:none;margin:0;padding:6px;background:var(--panel);border-radius:14px;display:flex;flex-direction:column;gap:2px;font-size:13px}
+.board li{display:grid;grid-template-columns:1.4em minmax(0,1fr) auto;gap:6px;align-items:center;padding:3px 6px;border-radius:8px}
+.board li.me{background:#4a2e1f}.board em{font-style:normal;font-weight:900;color:var(--gold)}
+.board b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.board span{color:var(--mute);white-space:nowrap}
+.board.big{font-size:16px;padding:10px}.board.big li:first-child em{font-size:20px}
+.lob .code{font-size:clamp(40px,12vw,64px);font-weight:900;letter-spacing:.15em;color:var(--gold);line-height:1.1}
+.lob ul{list-style:none;padding:0;margin:10px 0;text-align:left;display:flex;flex-direction:column;gap:6px}
+.lob li{background:var(--panel2);border-radius:12px;padding:8px 12px;display:flex;gap:8px;align-items:center}
+.lob li span{color:var(--mute);font-size:14px}.lob .dot{width:12px;height:12px;border-radius:50%;background:var(--d);flex:none}
+.lob .btn{margin-top:8px}
+#iboard{margin-top:12px;text-align:left}
+.cd{font-size:56px;font-weight:900;color:var(--gold);line-height:1}
+@media(max-width:520px){.chars{gap:6px}.char{padding:6px}.char small{font-size:12px}}
+</style>
+<section id="setup">
+  <div class="wrap">
+    <div class="brand">
+      <div>
+        <h1>Tünel: <span>Kelime Kaçışı</span></h1>
+        <p>Her tur yeni bir soru. Ne kadar nadir cevap, o kadar derin tünel. 30 saniyen var; yaz, Enter'a bas, hırsız kazsın.</p>
+      </div>
+      <div class="steps"><b id="sd1" class="on">1</b><b id="sd2">2</b><b id="sd3">3</b></div>
+    </div>
+
+    <div class="step" id="st1">
+      <h2>Kategoriyi seç</h2>
+      <div class="cats" id="cats"></div>
+      <div class="racebox">
+        <h3>Arkadaşının yarışına katıl</h3>
+        <p class="sel" id="rstat">Canlı yarış bağlantısı kuruluyor…</p>
+        <div id="races"></div>
+        <form id="codef" hidden><input id="codein" maxlength="4" placeholder="Yarış kodu" autocapitalize="characters" aria-label="Yarış kodu"><button class="btn">Kodla katıl</button></form>
+      </div>
+    </div>
+
+    <div class="step" id="st2" hidden>
+      <h2>Kaç tur oynanacak?</h2>
+      <p class="sel" id="sel2"></p>
+      <div class="rounds" id="rounds"></div>
+      <div class="row"><button class="btn" id="back2">Geri</button><button class="btn main" id="next2">Devam</button></div>
+    </div>
+
+    <div class="step" id="st3" hidden>
+      <h2>Kazıyı kim yapacak?</h2>
+      <p class="sel" id="sel3"></p>
+      <div class="chars" id="chars"></div>
+      <label class="pn">Adın (yarışta görünür) <input id="pname" maxlength="16" placeholder="Örn. Batu"></label>
+      <div class="row"><button class="btn" id="back3">Geri</button><button class="btn main" id="go" disabled>Tek başına oyna</button><button class="btn race2" id="host" disabled>Canlı yarış kur</button><button class="btn main" id="joinb" hidden disabled>Yarışa katıl</button></div>
+    </div>
+  </div>
+</section>
+
+<style>
+#game{height:100dvh;display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,40%);background:var(--bg)}
+.stage{position:relative;display:flex;flex-direction:column;gap:12px;padding:16px clamp(12px,3vw,32px);overflow:auto}
+.top{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.pill{background:var(--panel);border-radius:999px;padding:6px 14px;font-weight:600;font-size:15px;white-space:nowrap}
+.pill b{font-weight:900}
+#score{color:var(--gold)}
+.ico{margin-left:auto;border:0;background:var(--panel);border-radius:999px;min-width:44px;height:36px;padding:0 12px;font-weight:600;font-size:14px}
+.ico.off{text-decoration:line-through;opacity:.55}
+.catbar{background:var(--cc,#7a4a2c);color:#1d0f08;border-radius:18px;padding:14px 18px}
+.catbar small{display:block;font-weight:600;opacity:.75;font-size:13px}
+.catbar h2{font-size:clamp(20px,3.4vw,32px);font-weight:900}
+.catbar p{margin:4px 0 0;font-size:14px;font-weight:600;opacity:.8}
+.timer{display:flex;align-items:center;gap:12px}
+#secs{font-size:clamp(34px,6vw,54px);font-weight:900;width:2.2ch;text-align:right;font-variant-numeric:tabular-nums}
+.bar{flex:1;height:14px;background:var(--panel);border-radius:99px;overflow:hidden}
+#tbar{height:100%;width:100%;background:var(--acc);border-radius:99px;transition:background .3s}
+.timer.low #secs{color:var(--bad);animation:pulse .5s infinite alternate}
+.timer.low #tbar{background:var(--bad)}
+@keyframes pulse{to{transform:scale(1.12)}}
+form{display:flex;gap:8px}
+#in{flex:1;font:inherit;font-size:20px;font-weight:600;padding:14px 16px;border-radius:14px;border:3px solid #5b3a28;background:#160d08;color:var(--ink);min-height:56px}
+#in:disabled{opacity:.5}
+#in.shake{animation:shake .35s;border-color:var(--bad)}
+@keyframes shake{25%{transform:translateX(-8px)}50%{transform:translateX(7px)}75%{transform:translateX(-4px)}}
+form .btn{padding:0 18px}
+#fb{min-height:28px;font-weight:600;font-size:15px}
+#fb .t{display:inline-block;padding:2px 10px;border-radius:99px;color:#1d0f08;font-weight:800;margin-right:6px}
+#fb.warn{color:var(--bad)}
+#list{display:flex;flex-wrap:wrap;gap:6px;align-content:flex-start}
+#list span{background:var(--panel);border-radius:99px;padding:4px 12px 4px 8px;font-size:14px;font-weight:600;display:flex;align-items:center;gap:6px;animation:pop .25s}
+#list span::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--d)}
+#list span.x{opacity:.5;text-decoration:line-through}
+@keyframes pop{from{transform:scale(.6);opacity:0}}
+.legend{margin-top:auto;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;font-size:13px}
+.legend div{background:var(--panel);border-radius:10px;padding:6px 8px;border-left:5px solid var(--d)}
+.legend b{display:block;font-size:13px}
+.legend span{color:var(--mute)}
+#pops{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.popup{position:absolute;left:50%;top:42%;transform:translate(-50%,-50%);text-align:center;font-weight:900;white-space:nowrap;animation:rise 1.6s ease-out forwards;text-shadow:0 3px 0 rgba(0,0,0,.45)}
+.popup big{display:block;font-size:clamp(30px,6vw,54px)}
+.popup small{display:block;font-size:16px;font-weight:600;color:var(--ink)}
+.popup.bad big{color:var(--bad);font-size:clamp(26px,5vw,44px)}
+.popup.zahmet big{color:#cfd6dd;transform:rotate(-4deg)}
+.popup.gold big{color:var(--gold);font-size:clamp(34px,7vw,64px);animation:shine .4s infinite alternate}
+@keyframes rise{0%{opacity:0;transform:translate(-50%,-20%) scale(.6)}15%{opacity:1;transform:translate(-50%,-50%) scale(1.08)}75%{opacity:1}100%{opacity:0;transform:translate(-50%,-120%) scale(1)}}
+@keyframes shine{to{filter:brightness(1.5) drop-shadow(0 0 12px #ffd23f)}}
+#flash{position:fixed;inset:0;pointer-events:none;background:radial-gradient(circle at 70% 50%,rgba(255,210,63,.55),transparent 65%);opacity:0}
+#flash.on{animation:flash 1s ease-out}
+@keyframes flash{0%{opacity:1}100%{opacity:0}}
+.pit{position:relative;background:#0b0d14;border-left:4px solid #120a06;overflow:hidden}
+#cv{position:absolute;inset:0;width:100%;height:100%;display:block}
+.hud{position:absolute;left:10px;right:10px;top:10px;display:flex;justify-content:space-between;align-items:flex-start;gap:8px;pointer-events:none}
+.hud .d{background:rgba(20,12,8,.82);border-radius:14px;padding:6px 12px}
+#depth{font-size:clamp(24px,4vw,38px);font-weight:900;color:var(--gold);font-variant-numeric:tabular-nums;line-height:1}
+#layer{font-size:13px;color:var(--mute);font-weight:600}
+#q{display:flex;flex-direction:column;align-items:flex-end;gap:4px;background:rgba(20,12,8,.82);border-radius:12px;padding:6px 10px;font-size:12px;font-weight:600}
+#q[hidden]{display:none}
+#q .c{display:flex;gap:3px;flex-wrap:wrap;justify-content:flex-end;max-width:120px}
+#q .c i{width:12px;height:12px;border-radius:3px;background:var(--d)}
+@media(max-width:760px){
+ #game{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}
+ .stage{padding:10px;gap:8px}
+ .pill{padding:4px 10px;font-size:13px}
+ .catbar{padding:10px 12px;border-radius:14px}
+ .catbar p{font-size:12px}
+ #in{font-size:17px;padding:10px;min-height:48px}
+ form .btn{padding:0 12px;font-size:15px}
+ .legend{grid-template-columns:repeat(2,minmax(0,1fr));font-size:12px}
+ .legend b{font-size:12px}
+ #fb{font-size:13px}
+ #list span{font-size:12px}
+}
+</style>
+<main id="game" hidden>
+  <div class="stage">
+    <div class="top">
+      <span class="pill">Tur <b id="rnd">1/3</b></span>
+      <span class="pill">Puan <b id="score">0</b></span>
+      <button class="ico" id="mus" aria-label="Müziği aç/kapat">Müzik</button><button class="ico" id="mute" style="margin-left:0" aria-label="Sesi aç/kapat">Ses</button>
+    </div>
+    <ol class="board" id="board" hidden></ol>
+    <div class="catbar" id="catbar"><small id="catlbl">Kategori</small><h2 id="catname"></h2><p id="cathint"></p></div>
+    <div class="timer" id="timer"><span id="secs">30</span><div class="bar"><div id="tbar"></div></div></div>
+    <form id="f" autocomplete="off">
+      <input id="in" placeholder="Cevabını yaz, Enter'a bas" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="send" aria-label="Cevap">
+      <button class="btn main" id="dig" type="submit">Kaz</button>
+    </form>
+    <div id="fb"></div>
+    <div id="list"></div>
+    <div class="legend" id="legend"></div>
+    <div id="pops"></div>
+  </div>
+  <div class="pit">
+    <canvas id="cv"></canvas>
+    <div class="hud">
+      <div class="d"><div id="depth">0 m</div><div id="layer">Hücre zemini</div></div>
+      <div id="q" hidden><span id="qn"></span><div class="c" id="qc"></div></div>
+    </div>
+  </div>
+</main>
+<div id="flash"></div>
+
+<style>
+.ov{position:fixed;inset:0;background:rgba(15,8,5,.8);display:grid;place-items:center;padding:16px;z-index:5;overflow:auto}
+.card{background:var(--panel);border-radius:24px;padding:28px;max-width:460px;width:100%;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+.card small{color:var(--mute);font-weight:600}
+.card h2{font-size:clamp(26px,5.5vw,40px);font-weight:900;margin:14px 0 4px}
+.card .tag{display:inline-block;background:var(--cc);color:#1d0f08;padding:6px 16px;border-radius:99px;font-weight:800;font-size:18px}
+.card p{color:var(--mute);margin:12px 0 18px}
+.card .btn{width:100%}
+.dots i{display:inline-block;width:10px;height:10px;margin:0 3px;border-radius:50%;background:var(--gold);animation:bob .6s infinite alternate}
+.dots i:nth-child(2){animation-delay:.2s}.dots i:nth-child(3){animation-delay:.4s}
+@keyframes bob{to{transform:translateY(-8px)}}
+</style>
+<div class="ov" id="inter" hidden>
+  <div class="card" id="icard"></div>
+</div>
+
+<style>
+#sum{align-items:start}
+.sum{max-width:860px;width:100%;margin:0 auto;background:var(--panel);border-radius:26px;overflow:hidden}
+.sum .hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);background:#2b1a12}
+.sum canvas{width:100%;aspect-ratio:1;display:block}
+.sum .hero div{padding:24px;display:flex;flex-direction:column;justify-content:center;gap:10px}
+.sum .hero small{color:var(--acc);font-weight:800}
+.sum .hero h2{font-size:clamp(28px,5vw,46px);font-weight:900}
+.sum .hero p{margin:0;color:var(--ink);font-size:17px}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:#4a3024}
+.stats div{background:var(--panel);padding:16px}
+.stats b{display:block;font-size:clamp(22px,3.6vw,34px);font-weight:900;color:var(--gold);line-height:1.1;overflow-wrap:anywhere}
+.stats span{color:var(--mute);font-size:13px;font-weight:600}
+.sec{padding:20px 24px}
+.sec h3{font-size:18px;margin-bottom:10px}
+.tr{display:grid;grid-template-columns:8.5em minmax(0,1fr) 2.5em;gap:10px;align-items:center;font-size:14px;margin:6px 0}
+.tr .b{height:14px;border-radius:99px;background:#24160f;overflow:hidden}
+.tr .b i{display:block;height:100%;background:var(--d);border-radius:99px}
+.tr em{font-style:normal;text-align:right;font-weight:800}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:8px 6px;border-bottom:1px solid #4a3024}
+th{color:var(--mute);font-weight:600}
+.sum .row{padding:0 24px 24px;margin:0}
+@media(max-width:640px){.sum .hero{grid-template-columns:1fr}.sum canvas{aspect-ratio:16/10}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.sec{padding:16px}.sum .row{padding:0 16px 16px}}
+</style>
+<div class="ov" id="lobby" hidden>
+  <div class="card lob">
+    <small>Canlı yarış odası · kod</small>
+    <div class="code" id="lcode"></div>
+    <p id="linfo"></p>
+    <ul id="lplayers"></ul>
+    <p id="lwait"></p>
+    <button class="btn main" id="lstart">Yarışı başlat</button>
+    <button class="btn" id="lleave">Odadan ayrıl</button>
+  </div>
+</div>
+<div class="ov" id="sum" hidden>
+  <div class="sum">
+    <div class="hero"><canvas id="scv"></canvas><div><small>Kaçış raporu</small><h2 id="stitle"></h2><p id="sstory"></p></div></div>
+    <div class="stats" id="sstats"></div>
+    <div class="sec" id="srace" hidden><h3 id="swin">Yarış sonucu</h3><ol class="board big" id="sracelist"></ol></div>
+    <div class="sec"><h3>Cevaplarının nadirliği</h3><div id="stiers"></div></div>
+    <div class="sec"><h3>Tur tur kazı</h3><table><thead><tr><th>Tur</th><th>Soru</th><th>Doğru</th><th>Puan</th><th>Metre</th></tr></thead><tbody id="srounds"></tbody></table></div>
+    <div class="row"><button class="btn main" id="again">Tekrar Oyna</button><button class="btn" id="same">Aynı ayarlarla</button><button class="btn" id="leave2" hidden>Yarıştan ayrıl</button></div>
+  </div>
+</div>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+
+/* ---------- Nadirlik seviyeleri ---------- */
+const TIERS=[
+ {n:'Aşırı bilindik',p:10,m:1,d:1500,c:'#a7aeb6'},
+ {n:'Bilinen',p:1000,m:10,d:1800,c:'#62b6ff'},
+ {n:'Orta bilinen',p:3000,m:30,d:2000,c:'#4fd68a'},
+ {n:'Az bilinen',p:5000,m:50,d:2500,c:'#c48cff'},
+ {n:'Nadir',p:7000,m:70,d:3000,c:'#ff9445'},
+ {n:'Aşırı nadir',p:10000,m:100,d:3500,c:'#ffd23f'}];
+
+/* ---------- Kategoriler: havuz satırı = nadirlik|etiketler|isim/eşanlam,isim2...  (@=İngilizce ad, ==iki dilde aynı) ---------- */
+const CATS=[
+{id:'animals',name:'Hayvanlar',c:'#ff9445',hint:'Türkçe ya da İngilizce yazabilirsin',
+letters:[['tr','Türkçe adı {L} ile başlayan hayvan','Türkçe adıyla yaz'],['en','İngilizce adı {L} ile başlayan hayvan','İngilizce adıyla yaz (örn. owl)']],
+qs:`Herhangi bir hayvan|*|
+Memeli hayvan|mam|
+Kuş türü|bird|
+Sürüngen|rep|
+Amfibi (kurbağa, semender…)|amp|
+Balık türü|fish|
+Böcek|ins|
+Örümcek, akrep ya da kırkayak gibi eklembacaklı|arach|örümcek:0,akrep:0
+Deniz canlısı|sea|
+Tatlı su canlısı (göl, nehir)|fresh|
+Kutuplarda yaşayan hayvan|polar|penguen:0,kutup ayısı:0
+Afrika'da yaşayan hayvan|africa|
+Asya'da yaşayan hayvan|asia|panda:0
+Avustralya ve Okyanusya hayvanı|aus|kanguru:0,koala:0
+Amerika kıtasında yaşayan hayvan|amer|
+Türkiye doğasında yaşayan hayvan|tr|
+Çiftlik hayvanı|farm|
+Evcil hayvan|pet|
+Ormanda yaşayan hayvan|forest|
+Çölde yaşayan hayvan|desert|deve:0
+Dağlarda yaşayan hayvan|mount|
+Yağmur ormanı hayvanı|jungle|maymun:0
+Etçil hayvan|carn|
+Otçul hayvan|herb|
+Kış uykusuna yatan hayvan|hib|
+Uçabilen hayvan|fly|kuş:0
+Gece aktif hayvan|night|baykuş:0,yarasa:0
+Zehirli hayvan|venom|yılan:0,akrep:0
+Sürü halinde yaşayan hayvan|herd|
+En hızlı hayvanlardan biri|fast|çita:0
+Dev cüsseli hayvan|big|fil:0,balina:0
+Minicik hayvan|tiny|karınca:0
+Çizgili ya da benekli hayvan|pattern|zebra:0
+Boynuzlu ya da uzun dişli hayvan|horn|geyik:0,gergedan:0
+Nesli tükenmiş hayvan|extinct|dinozor:0,mamut:0,dodo:1
+Dinozor ya da tarih öncesi canlı|prehist|t-rex:0,dinozor:0
+Nesli tehlike altındaki hayvan|endg|panda:0
+Göç eden hayvan|migr|leylek:0
+Kamuflaj ustası hayvan|camo|bukalemun:0
+Dikenli hayvan|spiky|kirpi:0
+Ağaçlarda yaşayan hayvan|tree|maymun:0,sincap:0
+Yumurtlayan hayvan|bird|rep|amp|fish|ins|egg|tavuk:0
+Kabuklu deniz canlısı|shell|crust|yengeç:0,midye:0
+Kedigillerden bir hayvan|cat|
+Köpekgillerden bir hayvan|canid|
+Ayı türü|bear|
+Maymun ya da başka bir primat|primate|
+Kemirgen|rodent|
+Keseli hayvan|marsup|
+Balina ya da yunus türü|cetac|
+Köpekbalığı türü|shark|
+Yılan türü|snake|
+Kertenkele türü|lizard|
+Geyik, ceylan ya da antilop|deer|
+Yırtıcı kuş|raptor|
+Uçamayan kuş|nofly|
+Yumuşakça (ahtapot, salyangoz…)|moll|
+Toynaklı hayvan|hoof|at:0
+Koloni kuran sosyal böcek|social|
+Deniz memelisi|mam sea|
+Afrika'nın etçil hayvanı|africa carn|aslan:0
+Afrika'nın otçul hayvanı|africa herb|zürafa:0,zebra:0,fil:0
+Türkiye'de yaşayan kuş|bird tr|serçe:0,güvercin:0,karga:0
+Türkiye'de yaşayan memeli|mam tr|
+Deniz kuşu|bird sea|martı:0
+Gece aktif kuş|bird night|baykuş:0
+Evcil kuş|bird pet|muhabbet kuşu:0
+Kümes hayvanı|bird farm|tavuk:0
+Su kenarında yaşayan kuş|bird fresh|ördek:0
+Afrika kuşu|bird africa|devekuşu:0
+Avustralya ve Okyanusya kuşu|bird aus|
+Amerika kıtasının kuşu|bird amer|
+Kutup bölgelerinde yaşayan kuş|bird polar|penguen:0
+Zehirli yılan|snake venom|kobra:0
+Sürüngen ya da amfibi|rep|amp|
+Amerika kıtasının memelisi|mam amer|
+Asya'nın memelisi|mam asia|
+Türkiye'de tutulan balık|fish tr|hamsi:0
+Tarih öncesi deniz canlısı|prehist sea|
+Kanatlı böcek|ins fly|
+Afrika'da yaşayan sürüngen|rep africa|timsah:0
+Asya'da yaşayan kuş|bird asia|
+Yağmur ormanında yaşayan kuş|bird jungle|papağan:0
+Çölde yaşayan sürüngen|rep desert|
+Gece aktif memeli|mam night|
+Ormanda yaşayan memeli|mam forest|
+Ağaçta yaşayan memeli|mam tree|
+Sürü halinde yaşayan otçul|herb herd|
+Etçil deniz canlısı|sea carn|köpekbalığı:0
+Zehirli deniz canlısı|sea venom|denizanası:0
+Sert kabuklu ya da dikenli hayvan|shell|spiky|kaplumbağa:0
+Kutuplarda yaşayan memeli|mam polar|kutup ayısı:0
+Dağlarda yaşayan memeli|mam mount|
+Hızlı koşan ya da yüzen avcı|fast carn|çita:0
+Büyük kedi ya da yaban kedisi|cat|aslan:0,kaplan:0
+Tatlı suda yaşayan balık|fish fresh|
+Okyanusta yaşayan dev canlı|sea big|balina:0
+Köpek cinsi|dog|kangal:0,golden retriever:0
+Kedi cinsi|catb|van kedisi:0,tekir:0`,
+pool:`0|mam africa asia carn cat big herd|aslan/@lion
+0|mam asia carn cat pattern endg big forest|kaplan/@tiger
+0|mam pet carn canid|köpek/@dog
+0|mam pet carn cat night|kedi/@cat
+0|mam africa asia herb big herd endg|fil/@elephant
+0|mam farm herb herd fast hoof|at/@horse
+0|mam farm herb herd hoof|inek/@cow/sığır/@cattle
+0|mam forest mount tr carn bear hib big|ayı/@bear/boz ayı/@brown bear
+0|mam africa herb big pattern hoof|zürafa/@giraffe
+0|mam jungle tree primate herd|maymun/@monkey
+0|mam farm herb herd hoof|koyun/@sheep
+0|mam rodent tiny night pet tr|fare/@mouse
+0|bird fly|kuş/@bird
+0|rep prehist extinct big|dinozor/@dinosaur
+1|mam farm herb herd horn mount hoof|keçi/@goat
+1|mam farm pet herb tr|tavşan/@rabbit
+1|mam rodent tr|sıçan/@rat
+1|mam forest tr carn canid herd night|kurt/@wolf
+1|mam forest tr carn canid night|tilki/@fox
+1|mam africa herb pattern herd fast hoof|=zebra
+1|mam africa asia herb horn big endg hoof|gergedan/@rhino/@rhinoceros
+1|mam africa herb big fresh hoof|su aygırı/hipopotam/@hippo/@hippopotamus
+1|mam polar carn bear big sea|kutup ayısı/@polar bear
+1|mam asia bear herb endg forest|panda/dev panda/@giant panda/@panda
+1|mam aus marsup herb|kanguru/@kangaroo
+1|mam aus marsup herb tree night|=koala
+1|mam desert farm herb hoof africa asia|deve/@camel
+1|mam forest rodent tree hib tr|sincap/@squirrel
+1|mam tr hib night tiny spiky forest|kirpi/@hedgehog
+1|mam fly night hib tr|yarasa/@bat
+1|mam africa carn cat fast pattern|çita/@cheetah
+1|mam africa asia carn cat pattern night jungle tree|leopar/@leopard
+1|mam amer jungle carn cat pattern|=jaguar
+1|mam sea cetac big migr|balina/@whale
+1|mam sea cetac fast herd carn|yunus/@dolphin
+1|mam farm herb|domuz/@pig
+1|mam farm herb hoof|eşek/@donkey
+1|mam forest tr herb deer horn herd hoof|geyik/@deer
+1|mam primate africa jungle big endg|goril/@gorilla
+1|mam primate africa jungle tree|şempanze/@chimpanzee
+1|mam sea polar carn|fok/@seal
+1|mam pet rodent tiny hib|=hamster
+1|mam farm herb hoof|öküz/@ox
+2|mam africa carn canid night herd|sırtlan/@hyena
+2|mam asia primate jungle tree endg|orangutan/@orangutan
+2|mam sea cetac carn big polar|katil balina/orka/@orca/@killer whale
+2|mam fresh carn sea tr|su samuru/@otter
+2|mam tr carn night forest hib|porsuk/@badger
+2|mam amer carn night forest hib|rakun/@raccoon
+2|mam amer night pattern hib|kokarca/@skunk
+2|mam mount amer carn cat|puma/@cougar/@mountain lion
+2|mam polar herb deer horn herd migr hoof|ren geyiği/@reindeer/@caribou
+2|mam amer forest herb deer horn big hoof polar|mus/@moose/@elk
+2|mam amer herb herd big horn hoof|bizon/@bison/@buffalo
+2|mam africa herb herd horn migr deer hoof|antilop/@antelope
+2|mam tr desert herb deer fast herd hoof|ceylan/@gazelle
+2|mam tr mount herb horn herd hoof|dağ keçisi/@ibex
+2|mam africa herb herd horn big migr hoof|gnu/yaban öküzü/@wildebeest
+2|mam africa asia herb horn big herd hoof farm fresh|manda/@buffalo/@water buffalo
+2|mam polar sea carn horn big|mors/@walrus
+2|mam forest tr cat carn night|vaşak/@lynx
+2|mam amer jungle tree herb|tembel hayvan/@sloth
+2|mam amer jungle carn|karıncayiyen/@anteater
+2|mam aus egg fresh venom|ornitorenk/@platypus
+2|mam africa primate herd|babun/@baboon
+2|mam africa primate night tree endg|=lemur
+2|mam rodent amer pet|kobay/gine domuzu/@guinea pig
+2|mam rodent fresh amer forest|kunduz/@beaver
+2|mam rodent spiky night tr|oklu kirpi/@porcupine
+2|mam africa desert carn herd|mirket/@meerkat
+2|mam amer mount herb farm herd hoof|lama/@llama
+2|mam amer mount herb herd hoof|alpaka/@alpaca
+2|mam asia mount herb farm hoof|=yak
+2|mam polar carn canid|kutup tilkisi/@arctic fox
+2|mam sea cetac big endg|mavi balina/@blue whale
+2|mam tr mount rodent hib herd|dağ sıçanı/@marmot
+2|mam extinct prehist big|mamut/@mammoth
+2|mam tr canid carn night|çakal/@jackal
+2|mam farm herb hoof|katır/@mule
+3|mam aus egg spiky hib|ekidna/@echidna
+3|mam aus marsup night carn|tazmanya canavarı/@tasmanian devil
+3|mam asia mount carn cat pattern endg|kar leoparı/@snow leopard
+3|mam desert africa carn canid night|çöl tilkisi/fennek/@fennec/@fennec fox
+3|mam africa asia carn|firavun faresi/mangust/@mongoose
+3|mam primate asia jungle tree|gibon/@gibbon
+3|mam amer jungle rodent fresh|kapibara/@capybara
+3|mam amer night desert|armadillo/tatu/@armadillo
+3|mam africa night|yer domuzu/@aardvark
+3|mam asia africa night endg|pangolin/@pangolin
+3|mam africa herb jungle pattern hoof|=okapi
+3|mam amer asia jungle herb hoof|=tapir
+3|mam sea herb big endg|deniz ineği/manati/dugong/@manatee/@dugong
+3|mam polar sea cetac horn|narval/@narwhal
+3|mam polar sea cetac|=beluga
+3|mam sea cetac big migr|kambur balina/@humpback whale
+3|mam aus marsup herb|valabi/@wallaby
+3|mam aus marsup night|vombat/@wombat
+3|mam amer marsup night tree|sarıgan/@opossum
+3|mam forest tr carn tree|sansar/@marten
+3|mam tr carn tiny|gelincik/@weasel
+3|mam asia forest tree endg|kızıl panda/@red panda
+3|mam amer bear forest hib big|grizzly/@grizzly/@grizzly bear
+3|mam amer canid carn desert|kır kurdu/çayır kurdu/@coyote
+3|mam aus canid carn|=dingo
+3|mam africa primate jungle pattern|mandril/@mandrill
+3|mam amer rodent hib forest|çizgili sincap/@chipmunk
+3|mam extinct prehist cat carn|kılıç dişli kaplan/@sabertooth/@saber toothed tiger
+3|mam pet rodent amer mount|şinşilla/@chinchilla
+3|mam amer fly night|vampir yarasa/@vampire bat
+3|mam africa herb fast herd deer hoof|=impala
+3|mam africa asia carn tree night|misk kedisi/@civet
+3|mam asia herb horn deer hoof|misk geyiği/@musk deer
+4|mam africa herb horn deer hoof|=kudu
+4|mam africa herb horn desert deer hoof|oriks/@oryx
+4|mam asia jungle bear|güneş ayısı/@sun bear
+4|mam amer mount bear|gözlüklü ayı/@spectacled bear
+4|mam africa canid herd carn endg|afrika yaban köpeği/@african wild dog
+4|mam amer jungle cat carn pattern|oselo/@ocelot
+4|mam africa asia cat carn desert|karakulak/@caracal
+4|mam africa cat carn pattern|=serval
+4|mam asia mount cat carn|manul/@pallas cat
+4|mam africa primate jungle endg|=bonobo
+4|mam asia primate mount|kar maymunu/japon makakı/@japanese macaque
+4|mam asia primate jungle|hortum burunlu maymun/@proboscis monkey
+4|mam africa rodent desert|çıplak köstebek faresi/@naked mole rat
+4|mam tr rodent hib forest|yediuyur/fındık faresi/@dormouse
+4|mam amer rodent hib herd|çayır köpeği/@prairie dog
+4|mam amer rodent hib forest|dağ sıçanı amerikan/@groundhog/@woodchuck
+4|mam aus marsup tiny|kuoka/@quokka
+4|mam asia aus fly night tree|uçan tilki/@flying fox
+4|mam polar herb horn herd hoof|misk öküzü/@musk ox
+4|mam asia desert herb farm hoof|çift hörgüçlü deve/baktriyan devesi/@bactrian camel
+4|mam tr mount herb horn hoof|yaban koyunu/muflon/@mouflon
+4|mam tr forest herb deer horn hoof|alageyik/@fallow deer
+4|mam extinct aus marsup carn|tazmanya kaplanı/tilasin/@thylacine/@tasmanian tiger
+4|mam pet carn|dağ gelinciği/@ferret
+4|mam asia jungle tree night primate tiny|=tarsier
+4|mam asia primate night tiny tree|lori/@loris/@slow loris
+4|mam polar carn tiny|ermin/kakım/@stoat/@ermine
+4|mam tr mount carn cat endg|anadolu parsı/@anatolian leopard
+5|mam africa night spiky hib|tenrek/@tenrec
+5|mam amer jungle carn tree night|=olinguito
+5|mam asia herb horn endg herd deer hoof|=saiga
+5|mam asia mount herb horn hoof|=takin
+5|mam africa jungle herb horn deer hoof|=bongo
+5|mam asia jungle herb horn endg hoof|=saola
+5|mam amer jungle cat tiny|onsilla/@oncilla
+5|mam africa primate night tree endg|ay ay/@aye aye
+5|mam asia canid carn herd|asya yaban köpeği/@dhole
+5|mam africa carn tree|=fossa
+5|mam amer venom night|=solenodon
+5|mam aus marsup endg|=numbat
+5|mam amer jungle tree night|kinkaju/@kinkajou
+5|mam asia amer mount tiny|=pika
+5|mam africa mount|kaya porsuğu/@hyrax
+5|mam extinct sea big|steller deniz ineği/@steller sea cow
+5|mam extinct prehist big|megaterium/dev tembel hayvan/@megatherium
+5|mam extinct prehist horn|yünlü gergedan/@woolly rhino
+5|mam africa primate night tree|=galago
+5|mam asia fly tree|kolugo/uçan lemur/@colugo
+0|bird fly raptor carn tr mount|kartal/@eagle
+0|bird farm|tavuk/@chicken/horoz/@rooster
+1|bird nofly polar sea carn herd|penguen/@penguin
+1|bird fly pet jungle|papağan/@parrot
+1|bird fly tr pet|güvercin/@pigeon/@dove
+1|bird fly night raptor carn forest tr|baykuş/@owl
+1|bird nofly africa fast big|devekuşu/@ostrich
+1|bird fly tr tiny|serçe/@sparrow
+1|bird fly tr migr fresh|leylek/@stork
+1|bird fly sea tr|martı/@seagull/@gull
+1|bird farm fresh fly|ördek/@duck
+1|bird farm|hindi/@turkey
+1|bird farm fresh|kaz/@goose
+1|bird fly raptor carn tr|şahin/@hawk/@buzzard
+1|bird fly raptor carn tr fast|doğan/@falcon
+1|bird fly tr|karga/@crow
+1|bird fly asia pattern farm|tavus kuşu/@peacock
+1|bird fly fresh|kuğu/@swan
+1|bird fly africa fresh herd migr|=flamingo
+2|bird fly tiny amer jungle fast|sinek kuşu/@hummingbird
+2|bird fly jungle amer|tukan/@toucan
+2|bird fly tr forest tree|ağaçkakan/@woodpecker
+2|bird fly tr|kumru/@turtle dove
+2|bird fly tr migr|kırlangıç/@swallow
+2|bird fly tr night|bülbül/@nightingale
+2|bird fly tr|saksağan/@magpie
+2|bird fly raptor carn tr mount|akbaba/@vulture
+2|bird fly fresh tr|balıkçıl/@heron
+2|bird fly fresh sea tr|pelikan/@pelican
+2|bird fly pet aus|muhabbet kuşu/@budgie/@budgerigar
+2|bird fly pet|kanarya/@canary
+2|bird fly tr farm|bıldırcın/@quail
+2|bird nofly aus big fast|=emu
+2|bird nofly night aus endg|kivi/@kiwi
+2|bird fly sea polar migr|albatros/@albatross
+2|bird fly tr fresh|yalıçapkını/@kingfisher
+2|bird nofly extinct|=dodo
+3|bird nofly aus jungle big|kazuar/@cassowary
+3|bird fly sea polar|deniz papağanı/@puffin
+3|bird fly raptor carn mount amer|kondor/@condor
+3|bird fly fresh tr|karabatak/@cormorant
+3|bird fly tr fresh migr|turna/@crane
+3|bird fly tr|ibibik/hüthüt/@hoopoe
+3|bird fly tr migr|arıkuşu/@bee eater
+3|bird fly tr tiny|çalıkuşu/@wren
+3|bird fly tr|kuzgun/@raven
+3|bird fly tr|ispinoz/@chaffinch
+3|bird fly tr herd migr|sığırcık/@starling
+3|bird fly tr forest|alakarga/@jay
+3|bird fly raptor carn sea|balık kartalı/@osprey
+3|bird fly jungle aus pet|kakadu/@cockatoo
+3|bird fly jungle amer pet|ara papağanı/@macaw
+3|bird fly polar carn raptor night|kar baykuşu/@snowy owl
+3|bird nofly polar sea|imparator penguen/@emperor penguin
+4|bird fly africa raptor carn|sekreter kuşu/@secretary bird
+4|bird fly night tr|çobanaldatan/@nightjar
+4|bird fly tr endg|kelaynak/@bald ibis
+4|bird fly sea|fırkateyn kuşu/@frigatebird
+4|bird fly amer sea|sümsük kuşu/@booby/@blue footed booby
+4|bird fly asia africa jungle|boynuzgaga/@hornbill
+4|bird fly aus|kahkahacı kuş/@kookaburra
+4|bird fly amer jungle|ketzal/@quetzal
+4|bird fly asia aus jungle|cennet kuşu/@bird of paradise
+4|bird fly tr endg|toy/@bustard/@great bustard
+4|bird fly polar sea migr|kutup sumru kuşu/sumru/@arctic tern
+4|bird nofly extinct aus big|=moa
+4|bird fly extinct amer|yolcu güvercini/@passenger pigeon
+4|bird nofly amer|nandu/@rhea
+4|bird fly raptor carn mount tr|sakallı akbaba/@bearded vulture
+4|bird prehist extinct fly|arkeopteriks/@archaeopteryx
+4|bird fly tr fresh|kılıçgaga/@avocet
+5|bird fly aus forest|lir kuşu/@lyrebird
+5|bird fly amer jungle|=hoatzin
+5|bird fly africa fresh|pabuç gagalı leylek/@shoebill
+5|bird nofly aus night endg|=kakapo
+5|bird fly amer night hib|=poorwill
+5|bird nofly extinct africa big|fil kuşu/@elephant bird
+5|bird nofly extinct sea polar|büyük auk/@great auk
+5|bird fly asia jungle|=argus
+0|rep snake venom tr|yılan/@snake
+0|rep tr hib egg|kaplumbağa/@turtle/@tortoise
+1|rep fresh carn big africa|timsah/@crocodile
+1|rep lizard tr hib|kertenkele/@lizard
+1|rep lizard camo africa tree|bukalemun/@chameleon
+1|rep prehist extinct carn big|t-rex/trex/tiranozor/tyrannosaurus/@t rex
+2|rep amer fresh carn big|=alligator
+2|rep snake venom africa asia|kobra/@cobra
+2|rep snake amer jungle big fresh|anakonda/@anaconda
+2|rep snake jungle asia africa big|piton/@python
+2|rep snake venom amer desert|çıngıraklı yılan/@rattlesnake
+2|rep snake venom tr|engerek/@viper/@adder
+2|rep lizard asia big carn endg|komodo ejderi/@komodo dragon
+2|rep lizard amer jungle tree herb|=iguana
+2|rep lizard night pet|geko/@gecko
+2|rep sea migr endg|deniz kaplumbağası/@sea turtle
+2|rep prehist extinct herb horn|=triceratops/triseratops
+2|rep prehist extinct herb big|brontozor/@brontosaurus
+2|rep prehist extinct fly|pterodaktil/pteranodon/@pterodactyl
+2|rep prehist extinct carn fast|velociraptor/raptor/@velociraptor
+2|rep prehist extinct herb spiky|stegozor/@stegosaurus
+3|rep sea tr endg|caretta/caretta caretta/@loggerhead
+3|rep snake venom africa fast|mamba/kara mamba/@black mamba
+3|rep snake venom aus|taypan/@taipan
+3|rep snake venom sea|deniz yılanı/@sea snake
+3|rep snake amer jungle|=boa
+3|rep lizard desert africa asia aus|varan/@monitor lizard
+3|rep snake venom asia jungle|kral kobra/@king cobra
+3|rep prehist extinct herb big|diplodokus/@diplodocus
+3|rep prehist extinct carn big|spinozor/@spinosaurus
+3|rep prehist extinct herb spiky|ankilozor/@ankylosaurus
+3|rep prehist extinct herb big|brakiyozor/@brachiosaurus
+3|rep amer big herb endg|dev kaplumbağa/galapagos kaplumbağası/@giant tortoise
+4|rep asia fresh carn endg|gavyal/@gharial
+4|rep lizard amer desert venom|gila canavarı/@gila monster
+4|rep lizard aus desert|fırfırlı kertenkele/@frilled lizard
+4|rep lizard amer sea herb|deniz iguanası/@marine iguana
+4|rep lizard amer camo jungle|basilisk kertenkelesi/@basilisk lizard
+4|rep amer fresh jungle carn|kayman/@caiman
+4|rep snake venom tr|kum engereği/@nose horned viper
+4|rep prehist extinct sea carn|mosazor/@mosasaurus
+4|rep prehist extinct sea carn|plesiyozor/@plesiosaurus
+4|rep prehist extinct herb|=parasaurolophus
+4|rep prehist extinct carn|allozor/@allosaurus
+4|rep prehist extinct herb|=iguanodon
+4|rep prehist extinct carn|=dilophosaurus
+4|rep tr desert lizard|dikenli kertenkele/@spiny tailed lizard
+5|rep lizard aus desert spiky camo|dikenli şeytan/@thorny devil
+5|rep aus prehist|=tuatara
+5|rep prehist extinct carn|=carnotaurus/karnotaurus
+5|rep prehist extinct herb|=pachycephalosaurus
+5|rep prehist extinct carn big|=giganotosaurus
+5|rep prehist extinct herb big|=argentinosaurus
+5|rep prehist extinct fly|=quetzalcoatlus
+5|rep snake amer|mercan yılanı/@coral snake
+0|amp fresh tr hib|kurbağa/@frog
+2|amp fresh tr hib|kara kurbağası/@toad
+2|amp fresh tr hib forest|semender/@salamander
+3|amp fresh amer endg|aksolotl/@axolotl
+3|amp amer jungle venom pattern tiny|ok kurbağası/@poison dart frog
+3|amp amer jungle tree|ağaç kurbağası/@tree frog
+4|amp fresh tr|su semenderi/@newt
+4|amp amer fresh big|boğa kurbağası/@bullfrog
+4|amp aus amer venom|şeker kamışı kurbağası/@cane toad
+4|amp asia fresh big endg|dev semender/@giant salamander
+5|amp fresh|mağara semenderi/@olm
+5|amp amer polar hib forest|orman kurbağası/@wood frog
+5|amp jungle|bacaksız amfibi/@caecilian
+1|fish sea carn shark big|köpekbalığı/@shark
+1|fish sea tr herd migr|hamsi/@anchovy
+1|fish sea tr|palamut/@bonito
+1|fish fresh sea migr|somon/@salmon
+1|fish fresh tr|alabalık/@trout
+1|fish sea big fast migr|ton balığı/@tuna
+1|fish pet fresh|japon balığı/@goldfish
+1|fish sea tr|levrek/@sea bass
+1|fish sea tr|çipura/@sea bream
+1|fish fresh tr|sazan/@carp
+1|fish sea tr herd|sardalya/@sardine
+2|fish sea tr carn|lüfer/@bluefish
+2|fish sea tr|istavrit/@horse mackerel
+2|fish sea tr|uskumru/@mackerel
+2|fish sea tr|barbunya/@red mullet
+2|fish sea tr camo|kalkan/@turbot
+2|fish fresh amer carn jungle herd|pirana/@piranha
+2|fish sea pattern|palyaço balığı/@clownfish
+2|fish sea spiky venom|balon balığı/kirpi balığı/@pufferfish
+2|fish sea venom camo|vatoz/@stingray
+2|fish sea big|=manta/@manta ray
+2|fish sea camo|denizatı/@seahorse
+2|fish sea shark carn big|beyaz köpekbalığı/büyük beyaz köpekbalığı/@great white shark
+2|fish sea shark big|balina köpekbalığı/@whale shark
+2|fish sea shark carn|çekiç başlı köpekbalığı/@hammerhead
+2|fish sea fast carn|kılıç balığı/@swordfish
+2|fish fresh tr carn|yayın balığı/@catfish
+2|fish fresh tr carn|turna balığı/@pike
+2|fish fresh sea migr|yılan balığı/@eel
+2|fish sea|morina/@cod
+2|fish prehist extinct sea carn shark big|=megalodon
+3|fish sea tr|lahos/orfoz/@grouper
+3|fish sea tr|mezgit/@whiting
+3|fish sea tr|kefal/@mullet
+3|fish sea tr venom camo|iskorpit/lipsi/@scorpionfish
+3|fish sea tr|zargana/@garfish
+3|fish sea fast carn|yelken balığı/@sailfish
+3|fish sea pattern venom|aslan balığı/@lionfish
+3|fish sea night carn|fener balığı/@anglerfish
+3|fish sea fly|uçan balık/@flying fish
+3|fish fresh sea big endg|mersin balığı/@sturgeon
+3|fish sea big|ay balığı/@sunfish/@mola
+3|fish sea shark carn|kaplan köpekbalığı/@tiger shark
+3|fish fresh amer jungle carn|elektrikli yılan balığı/@electric eel
+3|fish sea carn fast|barakuda/@barracuda
+3|fish sea camo tr|dil balığı/@sole
+3|fish sea venom camo|taş balığı/@stonefish
+4|fish sea big|kürek balığı/@oarfish
+4|fish sea|cerrah balığı/@surgeonfish/@tang
+4|fish sea|papağan balığı/@parrotfish
+4|fish fresh pet asia|beta balığı/@betta
+4|fish fresh amer big|=arapaima
+4|fish sea prehist endg|selakant/@coelacanth
+4|fish sea shark|goblin köpekbalığı/@goblin shark
+4|fish sea shark polar|grönland köpekbalığı/@greenland shark
+4|fish fresh tr endg|inci kefali/@pearl mullet
+5|fish sea|damla balığı/@blobfish
+5|fish sea carn|engerek balığı/@viperfish
+5|fish fresh asia|çamur zıpzıpı/@mudskipper
+5|fish sea|=opah
+5|fish sea camo|yapraklı deniz ejderi/@leafy sea dragon
+5|fish fresh africa|akciğerli balık/@lungfish
+0|ins fly tr social hib venom|arı/@bee
+0|ins tr social tiny|karınca/@ant
+0|ins fly tr|kelebek/@butterfly
+1|ins fly tr tiny|sinek/@fly
+1|ins fly tr tiny|sivrisinek/@mosquito
+1|ins tr night|hamamböceği/@cockroach
+1|ins fly tr hib pattern|uğur böceği/@ladybug/@ladybird
+1|ins tr herd|çekirge/@grasshopper/@locust
+1|ins fly tr fresh|yusufçuk/kız böceği/@dragonfly
+1|ins fly tr night|ateş böceği/@firefly
+1|ins tr|tırtıl/@caterpillar
+1|ins tr night|cırcır böceği/@cricket
+2|ins tr fly night|güve/@moth
+2|ins tr|ağustos böceği/@cicada
+2|ins tr camo carn|peygamber devesi/@praying mantis/@mantis
+2|ins tr fly venom social|eşek arısı/yaban arısı/@wasp/@hornet
+2|ins tr tiny|bit/@louse
+2|ins tr tiny|pire/@flea
+2|ins tr|bokböceği/@dung beetle
+2|ins social africa|termit/@termite
+2|ins fly tr hib social|bombus arısı/@bumblebee
+2|ins tr horn|gergedan böceği/@rhinoceros beetle
+3|ins camo|çubuk böceği/@stick insect
+3|ins fly migr amer|kral kelebeği/@monarch butterfly
+3|ins tr horn|geyik böceği/@stag beetle
+3|ins tr tiny|yaprak biti/@aphid
+3|ins fly tr|at sineği/@horsefly
+4|ins camo jungle|yaprak böceği/@leaf insect
+4|ins fly asia jungle big|atlas güvesi/@atlas moth
+4|ins camo jungle carn|orkide peygamber devesi/@orchid mantis
+4|ins fly africa|çeçe sineği/@tsetse fly
+5|ins africa big|goliath böceği/@goliath beetle
+5|ins amer jungle venom social|kurşun karınca/@bullet ant
+5|ins aus big|=weta
+5|ins fly fresh|mayıs sineği/@mayfly
+0|arach tr venom|örümcek/@spider
+1|arach tr venom desert night|akrep/@scorpion
+2|arach tr tiny|kene/@tick
+2|arach amer venom jungle|=tarantula
+2|arach venom|karadul/@black widow
+2|arach tr venom|çıyan/@centipede
+2|arach tr|kırkayak/@millipede
+3|arach tiny|akar/@mite
+4|arach amer venom|kahverengi münzevi örümcek/@brown recluse
+4|arach aus venom|huni ağı örümceği/@funnel web spider
+4|arach desert|deve örümceği/@camel spider
+5|arach amer jungle venom|brezilya gezgin örümceği/@wandering spider
+5|arach aus tiny|tavuskuşu örümceği/@peacock spider
+1|crust sea shell carn|yengeç/@crab
+1|crust sea shell|ıstakoz/@lobster
+1|crust sea|karides/@shrimp
+2|crust fresh shell|kerevit/@crayfish
+3|crust sea shell|keşiş yengeci/@hermit crab
+3|crust sea polar tiny|kril/@krill
+4|crust sea fast|mantis karidesi/@mantis shrimp
+4|crust sea big shell|örümcek yengeç/@spider crab
+5|crust sea prehist shell|at nalı yengeci/@horseshoe crab
+5|crust sea tiny|kopepod/@copepod
+1|moll sea camo carn|ahtapot/@octopus
+1|moll tr hib shell|salyangoz/@snail
+1|moll sea shell|midye/@mussel
+2|moll sea carn|kalamar/@squid
+2|moll sea shell|istiridye/@oyster
+2|moll tr|sümüklü böcek/@slug
+3|moll sea camo|mürekkep balığı/@cuttlefish
+3|moll sea shell|deniz tarağı/tarak/@scallop
+4|moll sea big|dev kalamar/@giant squid
+4|moll sea shell prehist|=nautilus
+4|moll sea venom aus|mavi halkalı ahtapot/@blue ringed octopus
+5|moll sea pattern|nudibranş/@nudibranch
+5|moll sea shell big|dev istiridye/@giant clam
+4|moll prehist extinct sea shell|ammonit/@ammonite
+1|sea venom|denizanası/@jellyfish
+1|sea|deniz yıldızı/@starfish/@sea star
+2|sea|mercan/@coral
+2|sea spiky|deniz kestanesi/@sea urchin
+2|tr|solucan/@worm/@earthworm
+2|fresh|sülük/@leech
+3|sea|deniz anemonu/@sea anemone
+3|sea|sünger/@sponge
+3|sea|deniz hıyarı/@sea cucumber
+4|sea venom|portekiz savaş gemisi/@portuguese man o war
+4|tiny|su ayısı/tardigrad/@tardigrade
+4|sea venom aus|kutu denizanası/@box jellyfish
+4|prehist extinct sea|trilobit/@trilobite
+0|dog|=kangal,golden retriever/golden,pitbull/pit bull
+1|dog|alman kurdu/@german shepherd,=labrador/labrador retriever,sibirya kurdu/@husky/@siberian husky,şivava/@chihuahua,=pug,=rottweiler,=doberman,=bulldog,pomeranyen/@pomeranian,kaniş/@poodle,dalmaçyalı/@dalmatian,=beagle,cocker/cocker spaniel
+2|dog|=akbaş,=samoyed,chow chow,shih tzu,malta terrier/@maltese,yorkshire terrier/yorkshire,jack russell,border collie,=boxer,senbernar/@saint bernard,danua/@great dane,shiba inu/shiba,=akita,=corgi,bichon frise/bichon,cane corso,fransız bulldog/@french bulldog
+3|dog|basset hound/basset,=bloodhound,tazı/@greyhound,=whippet,daksund/sosis köpeği/@dachshund,=schnauzer,=weimaraner,=newfoundland,=malinois,berne dağ köpeği/@bernese,malamut/@alaskan malamute,shar pei/sharpei,=papillon,bull terrier,=mastiff,=saluki,=setter,=pointer,=kars köpeği,=karabaş
+4|dog|afgan tazısı/@afghan hound,=borzoi,=basenji,=vizsla,=kuvasz,=komondor,=puli,=leonberger,=sloughi,=çatalburun,aksaray malaklısı/malaklı,tibet mastifi/@tibetan mastiff,=catahoula,=kopay
+5|dog|=xoloitzcuintli,lagotto romagnolo,=mudi,=azawakh,=bergamasco,norveç lundehund/@lundehund,peru inka orkidesi,=chinook,kai ken,=otterhound
+0|catb|van kedisi,tekir
+1|catb|ankara kedisi/angora,=sarman,siyam/@siamese,iran kedisi/@persian,scottish fold,british shorthair,sfenks/@sphynx
+2|catb|maine coon,=bengal,=ragdoll,rus mavisi/@russian blue
+3|catb|norveç orman kedisi/@norwegian forest cat,habeş kedisi/@abyssinian,=birman,himalaya kedisi/@himalayan,exotic shorthair,devon rex,cornish rex,burma kedisi/@burmese,=munchkin,=savannah,oriental shorthair
+4|catb|=manx,bali kedisi/@balinese,=chartreux,=tonkinese,somali kedisi,=ocicat,havana brown,selkirk rex,mısır mau/@egyptian mau,=korat,=singapura
+5|catb|=laperm,=sokoke,=toyger,=lykoi,kurilian bobtail,=chausie,khao manee,=nebelung,=peterbald,=serengeti`},
+
+{id:'countries',name:'Ülkeler',c:'#4fd68a',hint:'Türkçe adıyla yaz',
+letters:[['tr','{L} harfiyle başlayan ülke','Türkçe adıyla yaz']],
+qs:`Herhangi bir ülke|*|
+Avrupa ülkesi|eu|
+Asya ülkesi|as|
+Afrika ülkesi|af|mısır:0
+Kuzey ya da Orta Amerika ülkesi (Karayipler dahil)|na|
+Güney Amerika ülkesi|sa|brezilya:0,arjantin:0
+Okyanusya ülkesi|oc|avustralya:0
+Denize kıyısı olmayan ülke|ll|isviçre:0
+Ada ülkesi|isl|japonya:0
+Türkiye ile sınırı olan ülke|nb|yunanistan:0,suriye:0,iran:1,irak:1,bulgaristan:2,gürcistan:2,ermenistan:3,azerbaycan:5
+Orta Doğu ülkesi|me|
+Bağımsız Türk devleti|tk|türkiye:0,azerbaycan:1,kazakistan:2,özbekistan:3,kırgızistan:4,türkmenistan:5`,
+pool:`0|eu as tk|türkiye/@turkey/turkiye/@türkiye
+0|eu|almanya/@germany,fransa/@france,italya/@italy,ispanya/@spain
+0|eu isl|ingiltere/birleşik krallık/büyük britanya/@england/@uk/@united kingdom
+0|eu as|rusya/@russia
+0|na|abd/amerika/amerika birleşik devletleri/@usa/@united states
+0|as isl|japonya/@japan
+0|as|çin/@china
+1|sa|brezilya/@brazil,arjantin/@argentina
+1|eu nb|yunanistan/@greece
+1|af me|mısır/@egypt
+1|as|hindistan/@india,güney kore/kore/@south korea
+1|na|kanada/@canada,meksika/@mexico
+1|eu|hollanda/@netherlands,portekiz/@portugal,belçika/@belgium,polonya/@poland,ukrayna/@ukraine,norveç/@norway,isveç/@sweden
+1|eu ll|isviçre/@switzerland
+1|as me nb|iran,irak/@iraq,suriye/@syria
+1|oc isl|avustralya/@australia
+1|as nb tk ll|azerbaycan/@azerbaijan
+1|eu as isl|kıbrıs/@cyprus
+2|eu|finlandiya,danimarka,romanya,hırvatistan,bosna hersek/bosna
+2|eu nb|bulgaristan
+2|eu isl|irlanda
+2|eu ll|avusturya,macaristan,çekya/çek cumhuriyeti,sırbistan,kuzey makedonya/makedonya
+2|as nb|gürcistan
+2|as tk ll|kazakistan,özbekistan
+2|as|pakistan,tayland,vietnam,kuzey kore
+2|as isl|endonezya
+2|as ll|afganistan
+2|sa|şili,peru,kolombiya
+2|af|fas,cezayir,tunus,nijerya,güney afrika
+2|as me|israil,suudi arabistan,katar
+2|oc isl|yeni zelanda
+2|na isl|küba
+3|eu|estonya,letonya,litvanya,slovenya,arnavutluk,karadağ
+3|eu ll|slovakya,kosova,moldova,belarus/beyaz rusya,lüksemburg
+3|eu isl|izlanda,malta
+3|as nb ll|ermenistan
+3|as tk ll|kırgızistan,türkmenistan
+3|as ll|tacikistan,moğolistan,nepal
+3|as|bangladeş,malezya,kamboçya
+3|as isl|sri lanka,filipinler,singapur
+3|sa|ekvador,uruguay,venezuela
+3|sa ll|bolivya,paraguay
+3|af|kenya,gana,senegal,sudan,libya,somali
+3|af ll|etiyopya
+3|as me|ürdün,lübnan,kuveyt,umman,yemen,birleşik arap emirlikleri/bae,filistin
+3|as me isl|bahreyn
+3|na isl|jamaika
+3|na|panama,kosta rika
+4|as ll|butan,laos
+4|as|brunei,myanmar/burma
+4|as isl|doğu timor,maldivler
+4|af isl|madagaskar
+4|af|mozambik,namibya,tanzanya,eritre,cibuti,gine,benin,togo,gabon,kamerun,angola,fildişi sahili,kongo,demokratik kongo cumhuriyeti/kdc,liberya,sierra leone,moritanya
+4|af ll|botsvana,zambiya,zimbabve,ruanda,uganda,mali,nijer,çad,burkina faso,malavi,güney sudan,burundi,orta afrika cumhuriyeti
+4|na|honduras,guatemala,nikaragua,el salvador,belize
+4|na isl|haiti,dominik cumhuriyeti,bahamalar,barbados,trinidad ve tobago
+4|sa|surinam,guyana
+4|oc isl|papua yeni gine,fiji
+4|eu ll|andorra,lihtenştayn/@liechtenstein,san marino,vatikan
+4|eu|monako
+5|oc isl|tuvalu,nauru,kiribati,palau,vanuatu,samoa,tonga,mikronezya,marshall adaları,solomon adaları
+5|af isl|sao tome ve principe,komorlar,seyşeller,morityus,yeşil burun adaları/@cape verde/@cabo verde
+5|af ll|esvatini/svaziland,lesoto/@lesotho
+5|af|gine bissau,ekvator ginesi,gambiya
+5|na isl|saint kitts ve nevis,saint lucia,saint vincent ve grenadinler,grenada,dominika,antigua ve barbuda`},
+
+{id:'music',name:'Müzik',c:'#ff7aa8',hint:'Türkçe ya da İngilizce yazabilirsin',
+qs:`Müzikle ilgili herhangi bir şey|*|
+Müzik aleti|ins|
+Müzik türü|gen|
+Telli çalgı|str|
+Üflemeli çalgı|wind|
+Vurmalı çalgı|perc|
+Tuşlu çalgı|key|
+Türk müziğine ait çalgı ya da tür|trk|bağlama:0
+Rock ya da metal türü|rk|rock:0,metal:0
+Dans ve ritim müziği türü|dn|
+Yaylı çalgı (yayla çalınan)|bow|keman:0`,
+pool:`0|ins str|gitar/@guitar
+0|ins key|piyano/@piano
+0|gen|=pop,=rock
+1|ins str|keman/@violin
+1|ins perc|davul/bateri/@drum/@drums
+1|ins str trk|bağlama/saz
+1|ins wind|flüt/flut/@flute
+1|gen|=rap/hip hop/hiphop,caz/@jazz,klasik/klasik müzik/@classical
+1|gen trk|arabesk
+2|ins str|çello/viyolonsel/@cello,arp/@harp,mandolin
+2|ins str trk|ud,kanun
+2|ins wind trk|ney
+2|ins wind|saksafon/@saxophone,trompet/@trumpet
+2|ins key|akordeon/akordiyon,org
+2|ins perc trk|darbuka
+2|gen|blues,metal/heavy metal,reggae,elektronik/@edm,tekno/@techno,opera
+2|gen trk|türkü/halk müziği,türk sanat müziği/sanat müziği
+3|ins wind|klarnet,obua,fagot,tuba,trombon,mızıka/armonika/harmonika
+3|ins wind trk|zurna,kaval
+3|ins str|kontrbas,ukulele,banjo,elektro gitar/elektrogitar,bas gitar
+3|ins str trk|kemençe
+3|ins perc|ksilofon,zil,konga,bongo,tef
+3|ins perc trk|bendir
+3|ins key|synthesizer/synth/sentezleyici
+3|gen|funk,soul,disko/disco,punk,country,flamenko,tango,salsa,house,r&b/rnb,gospel,ska,grunge,rock and roll/rock n roll,trap
+3|gen trk|fantezi müzik/fantezi
+4|ins str|sitar,balalayka,lavta
+4|ins key|klavsen/çembalo/@harpsichord,celesta,melodika
+4|ins wind|gayda,didgeridoo,pan flüt/panflüt,okarina,korno,pikolo/piccolo
+4|ins wind trk|tulum,mey
+4|ins str trk|kopuz,çeng,rebab,cura,tambur
+4|ins perc|marimba,vibrafon,tabla,cajon,çelik davul/@steel drum,glockenspiel,timpani,kastanyet
+4|ins perc trk|kudüm,nağara,kös
+4|ins|theremin
+4|gen|shoegaze,trip hop,dubstep,bossa nova,fado,afrobeat,k-pop/kpop,drum and bass,ambient,lo-fi/lofi,synthwave,indie,new wave,hard rock,progresif rock/progressive rock,thrash metal,death metal,black metal,cumbia
+4|gen trk|zeybek,horon,uzun hava,mehter/mehter müziği,anadolu rock,taverna
+5|ins str|çarklı lir/@hurdy gurdy,nyckelharpa,erhu,koto,shamisen,guzheng,kora,sarangi
+5|ins str trk|santur,çöğür,yaylı tambur
+5|ins wind|duduk,sackbut,serpent,shakuhachi,sheng,krumhorn
+5|ins key|ondes martenot,cam armonika/@glass harmonica,mellotron
+5|ins perc|kalimba/mbira,hang drum/handpan,gamelan,taiko,guiro,udu,waterphone
+5|gen|vaporwave,chiptune,zeuhl,qawwali,mathcore,djent,krautrock,witch house,gqom,kuduro,zydeco,skiffle
+5|gen trk|bozlak,kaşık havası,gazel
+0|rk|=rock
+1|rk|metal/heavy metal
+2|rk|=punk,=grunge,hard rock,=alternatif rock/alternative rock
+3|rk|progresif rock/progressive rock,thrash metal,death metal,black metal,=nu metal,=glam rock,=emo
+4|rk|=shoegaze,anadolu rock,new wave,=post rock,=doom metal,=power metal,=stoner rock,=garage rock,=hardcore
+5|rk|=djent,=mathcore,=krautrock,=sludge metal,=zeuhl,=grindcore,=post punk
+1|dn|=tango,=salsa,disko/disco
+2|dn|=house,=techno/tekno,=flamenko,=reggae,=funk,=edm,=zumba
+3|dn|=reggaeton,=bachata,=samba,=merengue,=cha cha,=vals,=zeybek,=horon,=halay,=bossa nova
+4|dn|=afrobeat,=cumbia,=dancehall,=drum and bass,=trance,=disco polo,=ska,=jive,=rumba
+5|dn|=kuduro,=gqom,=zouk,=kizomba,=soca,=forro,=bhangra
+0|bow|keman/@violin
+1|bow|çello/viyolonsel/@cello
+2|bow|kontrbas,viyola/@viola,kemençe
+3|bow|=rebab,=kabak kemane,=yaylı tambur
+4|bow|=erhu,=sarangi,=gadulka
+5|bow|=nyckelharpa,çarklı lir/@hurdy gurdy,=viola da gamba,=morin khuur,=gusle`},
+
+{id:'space',name:'Uzay',c:'#9b8cff',hint:'Türkçe ya da İngilizce yazabilirsin',
+qs:`Uzayla ilgili herhangi bir şey|*|
+Gezegen ya da cüce gezegen|pl|dünya:0,mars:0
+Doğal uydu|mo|ay:0
+Yıldız adı|st|güneş:0
+Galaksi, bulutsu, takımyıldız ya da bölge|gal|samanyolu:0
+Uzay aracı, görev ya da teleskop|mis|
+Astronot ya da gökbilimci|ppl|
+Gök cismi türü|obj|
+Astronomi kavramı|con|
+Güneş Sistemi'nden bir gök cismi|pl|mo|ss|güneş:0,dünya:0,ay:0`,
+pool:`0|st|güneş/@sun
+0|mo|ay/@moon
+0|pl|dünya/@earth,=mars
+0|obj|yıldız/@star
+1|pl|jüpiter/@jupiter,satürn/@saturn,venüs/@venus,merkür/@mercury,uranüs/@uranus,neptün/@neptune,plüton/@pluto
+1|obj|kara delik/@black hole,galaksi/@galaxy,=meteor,gezegen/@planet,uydu/@satellite,kuyruklu yıldız/komet/@comet,asteroit/@asteroid
+1|gal|samanyolu/@milky way
+1|mis|roket/@rocket,uzay mekiği/@space shuttle,teleskop/@telescope,uzay istasyonu/@iss
+1|ppl|neil armstrong/armstrong,galileo/galileo galilei
+1|con|ışık yılı/@light year,yerçekimi/kütleçekimi/@gravity
+2|obj|nebula/bulutsu,süpernova/@supernova,göktaşı/meteorit/@meteorite
+2|mo|=titan,=europa,=io,ganymede/ganimet,fobos/@phobos,=deimos
+2|gal|=andromeda,orion/avcı takımyıldızı,büyük ayı/@ursa major,küçük ayı/@ursa minor
+2|st|kutup yıldızı/@polaris,sirius/akyıldız
+2|mis|=hubble,=apollo,=sputnik,=voyager,=james webb
+2|ppl|yuri gagarin/gagarin,kopernik/@copernicus,=kepler,carl sagan/sagan,stephen hawking/hawking,alper gezeravcı/gezeravcı
+2|con|büyük patlama/@big bang,karanlık madde/@dark matter,tutulma/güneş tutulması/ay tutulması/@eclipse,yörünge/@orbit,ışık hızı/@speed of light,meteor yağmuru
+3|obj|=pulsar,nötron yıldızı,beyaz cüce,kırmızı dev,kuasar/@quasar,ötegezegen/ekzoplanet/@exoplanet,kahverengi cüce,kırmızı cüce
+3|pl|=ceres,=eris
+3|mo|=enceladus,=callisto,=triton,charon/karon
+3|st|=betelgeuse,=vega,=rigel,=antares,=aldebaran,proxima centauri/alfa centauri
+3|gal|kuiper kuşağı,oort bulutu,ülker/@pleiades,macellan bulutları/@magellanic clouds,yengeç bulutsusu/@crab nebula,kassiopeia/@cassiopeia
+3|mis|=cassini,=rosetta,=curiosity,=perseverance,=mir,=artemis,=new horizons,falcon 9/@spacex,=soyuz,=vostok
+3|ppl|buzz aldrin/aldrin,valentina tereşkova/tereşkova,edwin hubble,uluğ bey,tuva atasever/atasever,=laika,sally ride,tycho brahe
+3|con|olay ufku,solucan deliği/@wormhole,karanlık enerji,kozmik mikrodalga arka plan ışıması/kozmik ışınım,kırmızıya kayma/@redshift,ekinoks/gece gündüz eşitliği,gündönümü,günöte/@aphelion,günberi/@perihelion
+4|obj|=magnetar,=blazar,gama ışını patlaması,küresel küme
+4|pl|=haumea,=makemake,=sedna
+4|mo|=miranda,=hyperion,=iapetus,=mimas,=oberon,=titania
+4|st|=deneb,=altair,=arcturus,=canopus,=spica,=pollux
+4|gal|sombrero galaksisi,üçgen galaksisi,girdap galaksisi,at başı bulutsusu,yaratılış sütunları/@pillars of creation,kartal bulutsusu
+4|mis|=parker,=juno,=chandra,=spitzer,=gaia,=luna,=chang'e/change,=chandrayaan,=hayabusa,=philae,=pioneer,=mariner,=viking
+4|ppl|takiyüddin,henrietta leavitt,edmond halley,william herschel,chandrasekhar,cecilia payne
+4|con|lagrange noktası,roche limiti,heliopoz,spagettileşme,hawking ışıması,=parsek,astronomik birim,kozmik enflasyon,=albedo
+5|obj|=kilonova,wolf rayet,=planetar,mikrokuasar,=arrokoth,=oumuamua,ton 618
+5|pl|=gonggong,=quaoar,=orcus
+5|mo|=nereid,=proteus,=phoebe,=dione,=rhea,=tethys,=ariel,=umbriel,=amalthea
+5|st|eta carinae,=mira,tabby yıldızı,=r136a1,uy scuti,vy canis majoris,stephenson 2-18
+5|gal|hoag nesnesi,çoban boşluğu/bootes boşluğu,=laniakea,büyük çekici/@great attractor,kara göz galaksisi
+5|mis|=ulysses,=dawn,=messenger,=stardust,deep impact,=venera,=lunokhod,=tiangong
+5|ppl|mae jemison,yang liwei,gherman titov,aleksey leonov/leonov,vera rubin,jocelyn bell,annie jump cannon
+5|con|chandrasekhar limiti,hill küresi,fermi paradoksu,kardashev ölçeği,drake denklemi,kütleçekimsel kilitlenme/@tidal locking
+0|ss|güneş/@sun
+3|ss|asteroit kuşağı/@asteroid belt,halley kuyruklu yıldızı/halley
+4|ss|=vesta,=pallas,=hygiea`},
+
+{id:'science',name:'Bilim',c:'#5ad1d6',hint:'Türkçe yaz (İngilizcesi de çoğu zaman geçer)',
+qs:`Kimyasal element|el|
+Ünlü bilim insanı|sci|
+İnsan vücudunda bir organ|org|
+İnsan vücudunda bir kemik|bone|
+Ölçü birimi|unit|
+Bilim dalı|dal|
+Laboratuvar malzemesi|lab|
+Biyoloji terimi (hücre, genetik…)|bio|
+Fizik ya da kimya terimi|phy|
+Herhangi bir bilim terimi|*|`,
+pool:`0|el|oksijen/@oxygen,hidrojen/@hydrogen,demir/@iron,altın/@gold
+1|el|karbon/@carbon,azot/nitrojen/@nitrogen,gümüş/@silver,bakır/@copper,helyum/@helium,kalsiyum/@calcium,sodyum/@sodium,kurşun/@lead,alüminyum/@aluminium,cıva/@mercury,uranyum/@uranium
+2|el|potasyum,magnezyum,çinko/@zinc,klor/@chlorine,flor/@fluorine,kükürt/@sulfur,fosfor,iyot/@iodine,neon,nikel,platin,krom,silisyum/silikon/@silicon,kalay/@tin,titanyum/@titanium,lityum/@lithium,radyum
+3|el|argon,kobalt,manganez,tungsten/volfram,bor,brom,arsenik,plütonyum,kripton,ksenon,radon,berilyum,sezyum,polonyum,baryum,bizmut,antimon
+4|el|galyum,germanyum,selenyum,stronsiyum,zirkonyum,molibden,kadmiyum,indiyum,osmiyum,iridyum,paladyum,rodyum,rutenyum,tantal,vanadyum,skandiyum,itriyum,toryum,talyum,tellür,rubidyum,lantan,seryum,neodimyum,europiyum,fransiyum,astatin,aktinyum
+5|el|hafniyum,renyum,niyobyum,teknesyum,prometyum,samaryum,gadolinyum,terbiyum,disprozyum,holmiyum,erbiyum,tulyum,iterbiyum,lutesyum,praseodimyum,protaktinyum,neptünyum,amerikyum,küriyum,berkelyum,kaliforniyum,aynştaynyum,fermiyum,mendelevyum,nobelyum,lavrensiyum,rutherfordiyum,dubniyum,seaborgiyum,bohriyum,hassiyum,meitneriyum,darmstadtiyum,röntgenyum,kopernikyum,nihonyum,flerovyum,moskovyum,livermoryum,tenesin,oganesson
+0|sci|einstein/albert einstein,newton/isaac newton
+1|sci|edison,tesla/nikola tesla,darwin/charles darwin,galileo,marie curie/curie,stephen hawking/hawking,aziz sancar,pasteur/louis pasteur
+2|sci|arşimet/arşimed/@archimedes,pisagor/@pythagoras,kopernik,kepler,mendel,mendeleyev,faraday,niels bohr/bohr,cahit arf,ibn-i sina/ibni sina/@avicenna,harezmi/el harezmi,aristo/aristoteles,öklid,leonardo da vinci/da vinci,alfred nobel/nobel,alexander fleming/fleming,james watt/watt,graham bell/bell,oppenheimer
+3|sci|maxwell,heisenberg,schrödinger,max planck/planck,feynman,dirac,rutherford,lavoisier,pascal,gauss,euler,alan turing/turing,ada lovelace,rosalind franklin,dalton,avogadro,ohm,volta,ampere,hipokrat,hezarfen ahmed çelebi/hezarfen,cezeri/el cezeri,uluğ bey,takiyüddin,farabi,biruni,ibn heysem,oktay sinanoğlu,gazi yaşargil,hulusi behçet,feza gürsey,canan dağdeviren,ali kuşçu
+4|sci|fermi,pauli,max born,boltzmann,kelvin,joule,hertz,doppler,mach,hooke,boyle,linnaeus/linne,lamarck,leeuwenhoek,robert koch/koch,edward jenner/jenner,jonas salk/salk,crick,watson,jane goodall,lise meitner,emmy noether,ramanujan,riemann,hilbert,gödel,von neumann,cavendish,william harvey,chandrasekhar,abdus salam,akşemseddin,piri reis
+5|sci|mileva maric,henrietta leavitt,cecilia payne,chien shiung wu,dorothy hodgkin,barbara mcclintock,vera rubin,hypatia,battani,sabuncuoğlu şerefeddin,lynn margulis,alfred wegener,wegener,santiago ramon y cajal,cajal,emil fischer
+0|org|kalp/@heart,beyin/@brain
+1|org|akciğer/@lung,karaciğer/@liver,böbrek/@kidney,mide/@stomach,deri/cilt/@skin,göz/@eye
+2|org|bağırsak/ince bağırsak/kalın bağırsak/@intestine,pankreas,dalak/@spleen,safra kesesi,mesane/idrar torbası,dil/@tongue,kulak/@ear,burun/@nose,yemek borusu/@esophagus,tiroid/tiroid bezi
+3|org|apandis,timüs,hipofiz,böbreküstü bezi,yumurtalık,rahim,prostat,gırtlak/larinks,soluk borusu/trake,diyafram,omurilik
+4|org|hipotalamus,epifiz/pineal bez,beyincik,onikiparmak bağırsağı/duodenum,lenf düğümü,bademcik,omurilik soğanı,talamus,hipokampus
+5|org|interstisyum,mezenter,langerhans adacıkları,epiglot,amigdala,korpus kallozum
+0|bone|kafatası/@skull
+1|bone|kaburga/@rib,omurga/@spine,leğen kemiği/kalça kemiği/@pelvis,köprücük kemiği,diz kapağı/patella
+2|bone|uyluk kemiği/femur,çene kemiği,kürek kemiği,göğüs kemiği/sternum,kuyruk sokumu/koksiks
+3|bone|kaval kemiği/tibia,kamış kemiği/fibula,pazu kemiği/humerus,dirsek kemiği/ulna,döner kemik/radius,topuk kemiği,omur
+4|bone|üzengi kemiği,örs kemiği,çekiç kemiği,atlas,aksis,sakrum,el bileği kemikleri,tarak kemikleri
+5|bone|dil kemiği/hyoid,sfenoid,etmoid,vomer,kayık kemiği,ay kemiği,aşık kemiği/talus,küboid,çengel kemiği,bezelye kemiği
+0|unit|metre/@meter,kilogram/kilo
+1|unit|saniye/@second,litre/@liter,=volt,=watt,derece/santigrat/celsius
+2|unit|amper,kalori,jul/@joule,=newton,=ohm,=kelvin,=hertz,ışık yılı,=bar
+3|unit|=mol,kandela,=pascal,=coulomb,beygir gücü,desibel,=fahrenheit,=kilowattsaat,=ton
+4|unit|=tesla,=weber,=henry,=farad,=siemens,lümen,lüks,=becquerel,=gray,=sievert,radyan,steradyan,elektronvolt,angstrom,parsek
+5|unit|=katal,=maxwell,=gauss,=erg,=dyne,=torr,=barn,=curie,=rem,=poise,=slug,=mho
+0|dal|biyoloji,kimya,fizik
+1|dal|matematik,astronomi,jeoloji,tıp,coğrafya
+2|dal|genetik,ekoloji,psikoloji,zooloji,botanik,mikrobiyoloji,biyokimya,nörobilim,arkeoloji,meteoroloji
+3|dal|paleontoloji,entomoloji,kristalografi,termodinamik,oşinografi,sismoloji,farmakoloji,anatomi,fizyoloji,viroloji,immünoloji,kuantum fiziği,astrofizik,kozmoloji,ornitoloji,mikoloji
+4|dal|herpetoloji,iktiyoloji,malakoloji,palinoloji,limnoloji,speleoloji,glasiyoloji,volkanoloji,dendrokronoloji,epidemiyoloji,histoloji,sitoloji,embriyoloji,etoloji,primatoloji
+5|dal|araknoloji,briyoloji,likenoloji,nefoloji,selenoloji,pedoloji,mirmekoloji,ooloji,kriyoloji,hipoloji,dendroloji
+0|lab|mikroskop
+1|lab|deney tüpü,termometre,beher/beherglas,mezür,terazi
+2|lab|erlenmeyer,bunsen beki/ispirto ocağı,pipet,büret,huni,petri kabı,lam,lamel,dinamometre,turnusol kağıdı/turnusol
+3|lab|santrifüj,desikatör,balon joje,spatula,havan,porselen kapsül,kroze,spektrometre,otoklav,kalorimetre
+4|lab|kolorimetre,ph metre,manyetik karıştırıcı,rotary evaporatör,soxhlet,büchner hunisi,dewar kabı,mufla fırını
+5|lab|piknometre,viskozimetre,polarimetre,refraktometre,pcr cihazı,akış sitometrisi,kjeldahl
+0|bio|hücre/@cell,dna
+1|bio|gen/@gene,kromozom,protein,enzim,virüs,bakteri,çekirdek
+2|bio|mitokondri,ribozom,fotosentez,mitoz,mayoz,hücre zarı,sitoplazma,rna,kloroplast,mutasyon,hormon,evrim
+3|bio|golgi cisimciği/golgi,endoplazmik retikulum,lizozom,koful,sentrozom,nükleotit,alel,genotip,fenotip,osmoz,difüzyon,atp,antikor
+4|bio|telomer,sentromer,kodon,antikodon,plazmit,transkripsiyon,translasyon,apoptoz,peroksizom,hücre iskeleti,ekzositoz,endositoz,fagositoz
+5|bio|spliseozom,kinetokor,proteazom,epigenetik,prion,intron,ekzon,transpozon,kemiozmoz
+0|phy|atom,enerji
+1|phy|elektron,proton,nötron,molekül,kuvvet,sürtünme,hız,ışık,elektrik
+2|phy|ivme,momentum,sürtünme kuvveti,manyetizma,izotop,iyon,asit,baz,tuz,ph,yoğunluk,basınç,radyasyon
+3|phy|entropi,foton,kuark,izafiyet/görelilik,kataliz,oksidasyon,polimer,yarı iletken,süper iletken,dalga boyu,frekans,kırılma,elektroliz
+4|phy|higgs bozonu,nötrino,lepton,gluon,kuantum dolanıklık,belirsizlik ilkesi,stokiyometri,entalpi,izomer,kiralite,plazma
+5|phy|bozon,fermiyon,muon,pion,kuantum tünelleme,bose einstein yoğuşması,casimir etkisi,hadron,kaon,tachyon`},
+
+{id:'films',name:'Filmler & Diziler',c:'#ff5f6d',hint:'Türkçe ya da orijinal adıyla yaz',
+qs:`Herhangi bir film ya da dizi|anim|trs|trf|yd|sf|hor|
+Animasyon filmi|anim|
+Türk dizisi|trs|
+Türk filmi|trf|
+Yabancı dizi|yd|
+Bilim kurgu ya da fantastik film|sf|
+Korku filmi|hor|
+Ünlü yönetmen|dir|
+Klasikleşmiş ya da ödüllü film|cls|
+Ünlü film karakteri|chr|`,
+pool:`0|anim|aslan kral/@the lion king/lion king,buz devri/@ice age,oyuncak hikayesi/@toy story
+1|anim|=shrek,karlar ülkesi/@frozen,kayıp balık nemo/nemo/@finding nemo,arabalar/@cars,=madagaskar/madagascar,kung fu panda,ratatuy/@ratatouille,yukarı bak/@up,çılgın hırsız/minyonlar/@despicable me/@minions,zootropolis/@zootopia,rafadan tayfa
+2|anim|=coco,wall-e/walle,sevimli canavarlar/@monsters inc,inanılmaz aile/@the incredibles/incredibles,ejderhanı nasıl eğitirsin/@how to train your dragon,ters yüz/@inside out,=moana,karmakarışık/rapunzel/@tangled,pinokyo/@pinocchio,külkedisi/@cinderella,pamuk prenses/@snow white,alaaddin/@aladdin,güzel ve çirkin/@beauty and the beast,=mulan,=pocahontas,kayıp balık dori/@finding dory
+3|anim|ruhların kaçışı/@spirited away,komşum totoro/totoro,örümcek-adam örümcek evreninde/@spider-verse,=rio,=bolt,oyunbozan ralph/@wreck it ralph,=encanto,=elemental,ruh/@soul,=luca,büyük kahraman 6/@big hero 6,aristokedi/@the aristocats,=bambi,=dumbo,peter pan,herkül/@hercules,=tarzan,notre dame'ın kamburu,şirinler/@smurfs,rango
+4|anim|yürüyen şato/@howls moving castle,prenses mononoke/@princess mononoke,kiki'nin teslimat servisi,ateş böceklerinin mezarı/@grave of the fireflies,=akira,senin adın/@your name,=coraline,fantastik bay tilki/@fantastic mr fox,tilki ve köpek/@the fox and the hound,=kirikou,=klaus,demir dev/@the iron giant,=persepolis,wallace ve gromit,tavuk kaçışı/@chicken run
+5|anim|sessiz bir ses/@a silent voice,=paprika,=perfect blue,ghost in the shell,kurt çocuklar/@wolf children,denizin şarkısı/@song of the sea,the secret of kells,mary ve max,belleville üçlüsü,illüzyonist,kırmızı kaplumbağa/@the red turtle,vahşi gezegen/@fantastic planet
+0|trs|kurtlar vadisi,muhteşem yüzyıl,diriliş ertuğrul
+1|trs|=ezel,yaprak dökümü,aşk-ı memnu,behzat ç,leyla ile mecnun,kuruluş osman,=çukur,avrupa yakası
+2|trs|bir zamanlar çukurova,yalı çapkını,kızılcık şerbeti,=gibi,arka sokaklar,sihirli annem,cennet mahallesi,yedi numara,yabancı damat,=gümüş,kara sevda,sen çal kapımı,=hercai,sefirin kızı,payitaht abdülhamid,bizimkiler,kardeş payı
+3|trs|çocuklar duymasın,ikinci bahar,deli yürek,ekmek teknesi,şehnaz tango,kavak yelleri,dudaktan kalbe,fatmagül'ün suçu ne,öyle bir geçer zaman ki,bir erkek bir kadın,yalan dünya,=masum,=şahsiyet,hakan muhafız,=atiye,50m2,=kulüp,erşan kuneri,bir başkadır,=bihter,=kuzey güney
+4|trs|bir demet tiyatro,tatlı kaçıklar,=şubat,=karagül,yeditepe istanbul,küçük ağa,sırlar dünyası,hayat bilgisi,çiçek taksi,süper baba,=karadayı,=içerde
+5|trs|=kaynanalar,mahallenin muhtarları,perihan abla,baba ocağı,=bizimkiler,=gülşen? ,=reşo
+0|trf|hababam sınıfı,=eşkıya,=gora
+1|trf|=vizontele,babam ve oğlum,recep ivedik,düğün dernek,aile arasında,organize işler,=kolpaçino
+2|trf|selvi boylum al yazmalım,tosun paşa,süt kardeşler,kibar feyzo,neşeli günler,şaban oğlu şaban,çiçek abbas,=hokkabaz,ıssız adam,çalgı çengi,kurtlar vadisi ırak,=ayla,=müslüm,7. koğuştaki mucize/yedinci koğuştaki mucize,dünyayı kurtaran adam
+3|trf|kış uykusu,bir zamanlar anadolu'da,ahlat ağacı,=uzak,=yol,=sürü,=umut,susuz yaz,=mustang,vizontele tuuba,av mevsimi,=nefes,=dabbe,=siccin,kutsal damacana,berlin kaplanı,=masumiyet
+4|trf|yer demir gök bakır,sevmek zamanı,=kuyu,hudutların kanunu,muhsin bey,tabutta rövaşata,gönül yarası,=iklimler,=kosmos,=bal,=süt,=yumurta,tepenin ardı,=kader,=yazgı,toprak ana
+5|trf|=gelin,=düğün,=diyet,=ağıt,=zavallılar,kasaba,mayıs sıkıntısı,=sevmek? ,=karpuz kabuğundan gemiler yapmak,=ateşin düştüğü yer? 
+0|yd|breaking bad,taht oyunları/@game of thrones,=friends
+1|yd|stranger things,prison break,la casa de papel/@money heist,the walking dead,squid game,=wednesday,the office,=dexter,=lost,=sherlock,peaky blinders,how i met your mother,simpsonlar/@the simpsons,dr house/@house
+2|yd|the big bang theory,=vikings,the witcher,=dark,=narcos,black mirror,the crown,the boys,the last of us,house of the dragon,better call saul,=westworld,=ozark,mr robot,grey's anatomy,=suits,the mandalorian,twin peaks,the sopranos,family guy,rick and morty,south park,=chernobyl,brooklyn nine nine,=seinfeld,true detective,=euphoria,the bear,=succession
+3|yd|the wire,mad men,=fargo,band of brothers,true blood,sons of anarchy,boardwalk empire,=fleabag,the leftovers,=mindhunter,ted lasso,=severance,=arcane,=shogun,the expanse,=barry,=atlanta,=fringe,=firefly,the x files,parks and recreation
+4|yd|=deadwood,six feet under,=oz,the shield,=rome,=carnivale,=hannibal,the knick,the americans,=rectify,=patriot,the night of,the terror,=utopia,black books,=spaced,peep show,it's always sunny in philadelphia,=community,30 rock,arrested development
+5|yd|the prisoner,monty python's flying circus,i claudius,the singing detective,=dekalog,berlin alexanderplatz,the kingdom,=riget,=heimat
+0|sf|yıldız savaşları/@star wars,yüzüklerin efendisi/@lord of the rings,harry potter,=avatar
+1|sf|=matrix,yıldızlararası/@interstellar,terminatör/@terminator,jurassic park,başlangıç/@inception,geleceğe dönüş/@back to the future,yaratık/@alien,=e.t./et,=hobbit,=narnia,yenilmezler/@avengers
+2|sf|blade runner,=dune,2001: bir uzay destanı/2001 a space odyssey,mad max,yerçekimi/@gravity,marslı/@the martian,beşinci element/@the fifth element,ben robot/@i robot,azınlık raporu/@minority report,siyah giyen adamlar/@men in black,kurtuluş günü/@independence day,pan'ın labirenti/@pans labyrinth,açlık oyunları/@the hunger games,ready player one,yarının sınırında/@edge of tomorrow,total recall,district 9,geliş/@arrival,ex machina,=her
+3|sf|=gattaca,=moon,=solaris,=stalker,şey/@the thing,av/@predator,=robocop,=tron,mesaj/@contact,son umut/@children of men,yok oluş/@annihilation,=primer,12 maymun/@12 monkeys,=brazil,sil baştan/@eternal sunshine,prestij/@the prestige,the dark crystal,=willow,=labyrinth,prenses gelin/@the princess bride,=stardust
+4|sf|=metropolis,ay'a seyahat/@a trip to the moon,la jetée,=sunshine,=upgrade,=coherence,the fountain,karanlık şehir/@dark city,the abyss,silent running,=zardoz,logan's run,soylent green
+5|sf|=alphaville,=tetsuo,=existenz,=videodrome,the quiet earth,=sleeper,=la planete sauvage,=hardware,=dark star
+0|hor|testere/@saw,korku seansı/@the conjuring,çığlık/@scream,o/@it
+1|hor|=annabelle,şeytan/@the exorcist,kabus sokağı/@a nightmare on elm street,cadılar bayramı/@halloween,13. cuma/@friday the 13th,son durak/@final destination,halka/@the ring,ruhlar bölgesi/@insidious,paranormal activity,dehşetin yüzü/@the nun
+2|hor|cinnet/@the shining,sapık/@psycho,kuzuların sessizliği/@the silence of the lambs,kapan/@get out,ayin/@hereditary,sessiz bir sessizlik/sessiz bir yer/@a quiet place,diğerleri/@the others,kehanet/@the omen,garez/@the grudge,=rec,biz/@us,peşimdeki/@it follows,the babadook/babadook,the blair witch project/blair cadısı,28 gün sonra/@28 days later,şeytanın tohumu/@rosemarys baby,=carrie,çocuk oyunu/@chucky
+3|hor|=midsommar,cadı/@the witch,cehennem/@the descent,şeytanın ölüsü/@the evil dead/@evil dead,teksas katliamı/@the texas chainsaw massacre,=poltergeist,sis/@the fog,yaşayan ölülerin gecesi/@night of the living dead,ölülerin şafağı/@dawn of the dead,busan'a giden tren/@train to busan,yetimhane/@the orphanage,=mama,=sinister,the autopsy of jane doe
+4|hor|=suspiria,=nosferatu,the wicker man,=audition,=ringu,=ju-on,a tale of two sisters,=martyrs,=inside,şeytanın omurgası/@the devils backbone,=kwaidan,=onibaba,=baskın,=housebound,lake mungo,session 9
+5|hor|=possession,the beyond,=hausu,=eraserhead,the innocents,the haunting,black christmas,=deathdream,kill list,the house of the devil
+0|dir|steven spielberg/spielberg,christopher nolan/nolan
+1|dir|quentin tarantino/tarantino,martin scorsese/scorsese,james cameron/cameron,nuri bilge ceylan,yılmaz güney,cem yılmaz,peter jackson,alfred hitchcock/hitchcock,stanley kubrick/kubrick,ridley scott,tim burton,george lucas
+2|dir|francis ford coppola/coppola,david fincher/fincher,guy ritchie,denis villeneuve/villeneuve,wes anderson,hayao miyazaki/miyazaki,guillermo del toro/del toro,clint eastwood,woody allen,zeki demirkubuz,ferzan özpetek,fatih akın,çağan ırmak,yavuz turgul,atıf yılmaz,ertem eğilmez,sergio leone,akira kurosawa/kurosawa
+3|dir|andrei tarkovsky/tarkovski/tarkovsky,ingmar bergman/bergman,federico fellini/fellini,david lynch/lynch,jean luc godard/godard,françois truffaut/truffaut,bong joon ho,park chan wook,darren aronofsky,paul thomas anderson,coen kardeşler/coen,lars von trier,pedro almodovar/almodovar,sofia coppola,greta gerwig,jordan peele,ari aster,yorgos lanthimos,semih kaplanoğlu,metin erksan,lütfi akad/lütfi ömer akad,ömer kavur,reha erdem,derviş zaim
+4|dir|abbas kiarostami/kiarostami,krzysztof kieslowski/kieslowski,michael haneke/haneke,wong kar wai,yasujiro ozu/ozu,kenji mizoguchi,satyajit ray,luis bunuel/bunuel,robert bresson,jacques tati,agnes varda,werner herzog/herzog,fassbinder,theo angelopoulos,emir kusturica/kusturica,bela tarr,apichatpong weerasethakul,hirokazu kore eda/kore eda,sergei eisenstein/eisenstein,murnau,fritz lang,carl theodor dreyer/dreyer
+5|dir|chantal akerman,sergei parajanov/paradjanov,aleksei german,lav diaz,pedro costa,tsai ming liang,hou hsiao hsien,jean vigo,dziga vertov,maya deren,stan brakhage,kenneth anger,kira muratova,larisa shepitko,ousmane sembene,djibril diop mambety
+0|cls|titanik/@titanic,baba/@the godfather
+1|cls|esaretin bedeli/@the shawshank redemption,forrest gump,=gladyatör/@gladiator,yeşil yol/@the green mile,dövüş kulübü/@fight club,ucuz roman/@pulp fiction,schindler'in listesi/@schindlers list,kara şövalye/@the dark knight,=joker,er ryan'ı kurtarmak/@saving private ryan,hayat güzeldir/@life is beautiful
+2|cls|parazit/@parasite,=oppenheimer,=casablanca,rüzgar gibi geçti/@gone with the wind,amerikan güzeli/@american beauty,cesur yürek/@braveheart,ben-hur/ben hur,la la land,zoraki kral/@the kings speech,=birdman,ay ışığı/@moonlight,köstebek/@the departed,milyoner/@slumdog millionaire,=rocky,taksi şoförü/@taxi driver,sıkı dostlar/@goodfellas,guguk kuşu/@one flew over the cuckoos nest,şahane hayat/@its a wonderful life
+3|cls|yurttaş kane/@citizen kane,arabistanlı lawrence/@lawrence of arabia,12 öfkeli adam/@12 angry men,=8½/sekiz buçuk,bisiklet hırsızları/@bicycle thieves,yedi samuray/@seven samurai,=rashomon,tokyo hikayesi/@tokyo story,=persona,=vertigo,sunset bulvarı/@sunset boulevard,kıyamet/@apocalypse now,annie hall,=chinatown,=amadeus,av avcısı/@the deer hunter,her şey havva hakkında/@all about eve
+4|cls|tatlı hayat/@la dolce vita,=l'avventura,400 darbe/@the 400 blows,potemkin zırhlısı/@battleship potemkin,=sunrise,jeanne d'arc'ın tutkusu,film kameralı adam/@man with a movie camera,=ugetsu,=ikiru,au hasard balthazar
+5|cls|jeanne dielman,=sátántangó/satantango,=shoah,=la jetée,=playtime,=stalker,=mirror,ayna/@the mirror,=yi yi,=close up
+0|chr|harry potter,darth vader,jack sparrow
+1|chr|=gandalf,=frodo,=yoda,=rocky,=rambo,james bond/007,indiana jones,hannibal lecter,=neo,luke skywalker,han solo,=dumbledore,=voldemort,=hermione,inek şaban,=terminatör/@terminator
+2|chr|=gollum,=aragorn,=legolas,=sauron,=chewbacca,r2-d2/r2d2,c-3po/c3po,obi-wan kenobi/obi wan,john wick,tony montana,vito corleone/don corleone,michael corleone,ellen ripley/ripley,sarah connor,marty mcfly,doc brown,willy wonka,mary poppins,jack dawson,=morpheus,kel mahmut,damat ferit,güdük necmi,tosun paşa? ,=snape,=hagrid
+3|chr|hans landa,anton chigurh,norman bates,jack torrance,the dude/dude,tyler durden,patrick bateman,vincent vega,jules winnfield,=amélie/amelie,=léon/leon,=mathilda,hal 9000,=forrest? ,travis bickle,atticus finch,=chihiro,=totoro,=maximus,=mad max,=furiosa
+4|chr|=nosferatu,harry lime,charles foster kane,=rosebud,=hal,=ilsa,rick blaine,=scarlett o'hara/scarlett,=atreyu,=bastian,=falkor,=sallah,=gurney? ,=paul atreides,=stilgar,=chani
+5|chr|=antoine doinel,=jeanne dielman,=balthazar,=kikuchiyo,=tetsuo,=kaneda,=nausicaa,=monsieur hulot,=hulot,=la strada?`},
+
+{id:'heroes',name:'Süper Kahramanlar',c:'#ff4747',hint:'Türkçe ya da İngilizce adıyla yaz',
+qs:`Süper kahraman|hero|
+Marvel karakteri|m|
+DC karakteri|dc|
+Kötü karakter|vil|joker:0,thanos:0
+Avengers (Yenilmezler) üyesi|av|demir adam:0,kaptan amerika:0
+X-Men karakteri|x|wolverine:0
+Justice League (Adalet Birliği) üyesi|jl|superman:0,batman:0
+Süper güç|pow|
+Süper kahraman takımı ya da grubu|team|avengers:0,x-men:0
+Süper kahraman filmi|mov|`,
+pool:`0|m hero|örümcek adam/spider-man/spiderman/@spider man
+0|dc hero jl|=batman
+0|dc hero jl|süpermen/@superman
+0|m hero av|demir adam/@iron man/ironman
+1|m hero av|kaptan amerika/@captain america
+1|m hero av|=hulk,=thor
+1|m hero av|kara panter/@black panther,kara dul/@black widow,doktor strange/@doctor strange,karınca adam/@ant-man/antman,şahin göz/@hawkeye
+1|m hero|=deadpool
+1|m hero x av|=wolverine
+1|dc hero jl|harika kadın/@wonder woman,=flash,=aquaman,yeşil fener/@green lantern
+1|dc vil|=joker
+1|dc vil hero|kedi kadın/@catwoman
+1|m vil|=thanos,=loki
+2|dc hero|=robin,=batgirl,=supergirl,=nightwing
+2|dc hero jl|=cyborg,=shazam,yeşil ok/@green arrow
+2|m hero av|kaptan marvel/@captain marvel,kızıl cadı/wanda/@scarlet witch,=vision,=falcon,kış askeri/bucky/@winter soldier,war machine
+2|m hero|star-lord/star lord,=groot,=rocket,=gamora,=drax,gözüpek/@daredevil,cezalandırıcı/@punisher,hayalet sürücü/@ghost rider,gümüş sörfçü/@silver surfer,bay fantastik/@mister fantastic,görünmez kadın/@invisible woman,insan meşale/@human torch,şey/@the thing,nick fury
+2|m hero x|profesör x/@professor x,fırtına/@storm,=cyclops,jean grey
+2|m vil x|=magneto,=mystique
+2|m vil|=venom,yeşil goblin/@green goblin,=ultron,kızıl kafatası/@red skull,doktor octopus/doc ock/@doctor octopus
+2|dc vil|harley quinn,lex luthor,penguen/@penguin,=bane
+3|dc hero jl|marslı avcı/@martian manhunter,black canary,=zatanna,blue beetle
+3|dc hero|=raven,=starfire,beast boy,=constantine,bataklık yaratığı/@swamp thing,black adam
+3|dc vil|=darkseid,bilmececi/@riddler,iki yüz/@two face,korkuluk/@scarecrow,zehirli sarmaşık/@poison ivy,=sinestro,=brainiac,=doomsday,reverse flash,=deathstroke,ra's al ghul/ras al ghul,bay donuk/@mr freeze,killer croc
+3|m hero|ay şövalyesi/@moon knight,shang-chi/shang chi,she-hulk/she hulk,ms marvel/kamala khan,jessica jones,luke cage,demir yumruk/@iron fist,=blade,=nebula,=mantis,=okoye,=shuri,=namor,=elektra
+3|m hero av|eşek arısı/@wasp,=quicksilver
+3|m hero x|=gambit,=rogue,=nightcrawler,=iceman,=colossus,=jubilee,=cable,=beast
+3|m vil|=kraven,=mysterio,akbaba/@vulture,kum adam/@sandman,=electro,=galactus,=kang,=hela,=dormammu,=mephisto,=carnage,=kingpin,=bullseye,=morbius
+3|m vil x|=juggernaut,=apocalypse,=sabretooth
+4|m hero|sincap kız/@squirrel girl,howard the duck,moon girl,cloak and dagger,=nova,beta ray bill,captain britain,=hellcat,=tigra,wonder man,adam warlock,=sentry
+4|m hero x|=dazzler,=longshot,=psylocke,=bishop,=domino,=x-23/x23,emma frost
+4|dc hero jl|=atom,=firestorm,plastic man,booster gold,=hawkgirl
+4|dc hero|=hawkman,=metamorpho,animal man,the question,=rorschach,dr manhattan/doktor manhattan,=spectre,=etrigan,jonah hex
+4|dc vil|captain cold,gorilla grodd,=mongul,=parallax,=lobo,=hush,=deadshot,killer frost,=cheetah,solomon grundy,black manta,=ozymandias
+5|dc hero|arm fall off boy,matter eater lad,bouncing boy,ambush bug,color kid,=chlorophyll kid
+5|m hero x|=doop,u-go girl,=forge,=marrow
+5|m hero|forbush man,=gravity,=speedball,=razorback,=paste pot pete
+0|pow|uçmak/uçma/@flight,süper güç/@super strength,süper kuvvet
+1|pow|görünmezlik/@invisibility,ışınlanma/@teleportation,süper hız/@super speed,zihin okuma/telepati/@telepathy,ölümsüzlük/@immortality,röntgen görüşü/x-ray görüş/@x ray vision,zaman yolculuğu/@time travel
+2|pow|telekinezi/@telekinesis,şekil değiştirme/@shapeshifting,hızlı iyileşme/iyileşme faktörü/@healing,ateş kontrolü,buz kontrolü,hava kontrolü,duvara tırmanma,örümcek hissi,küçülme,büyüme,ağ atma,lazer göz/ısı görüşü,enerji patlaması,elektrik kontrolü,gece görüşü
+3|pow|zihin kontrolü/@mind control,teknopati,güç kopyalama,çoğalma/@duplication,duvarlardan geçme/faz geçişi,sonik çığlık,su altında nefes alma,hayvanlarla konuşma,geleceği görme/kehanet,yerçekimi kontrolü,manyetizma,illüzyon,zaman bükme,boyutlar arası geçiş,yenilmezlik/dokunulmazlık,zaman durdurma
+4|pow|biyokinezi,olasılık manipülasyonu,ekolokasyon,astral projeksiyon,esneme/elastik vücut,yoğunluk kontrolü,nekromansi,aerokinezi,hidrokinezi,pirokinezi,kriyokinezi
+5|pow|kinetik emilim,kuantum tünelleme,kronokinezi,gölge kontrolü/umbrakinezi,fotokinezi,atmokinezi,biyolüminesans,termokinezi,sismokinezi
+0|team|yenilmezler/@avengers,=x-men/xmen
+1|team|adalet birliği/@justice league,fantastik dörtlü/@fantastic four,galaksinin koruyucuları/@guardians of the galaxy
+2|team|intihar timi/@suicide squad,genç titanlar/@teen titans,=eternals/ebediler,=watchmen,=hydra,=shield/s.h.i.e.l.d.
+3|team|=defenders,=inhumans,=thunderbolts,new mutants,=x-force,doom patrol,birds of prey,=the boys
+4|team|legion of super heroes,justice society,alpha flight,young avengers,=excalibur,=outsiders
+5|team|great lakes avengers,=legion of doom,=injustice gang,=squadron supreme,=the order
+0|mov|avengers endgame/yenilmezler son oyun/endgame,kara şövalye/@the dark knight,demir adam/@iron man
+1|mov|=joker,black panther,=deadpool,=logan,wonder woman,galaksinin koruyucuları/@guardians of the galaxy,man of steel,kış askeri/@the winter soldier,sonsuzluk savaşı/@infinity war,eve dönüş yok/@no way home,the batman,thor ragnarok
+2|mov|=aquaman,=shazam,=venom,batman begins,batman v superman,=shang-chi,=black widow,the flash,=watchmen,kick-ass/kick ass,=hellboy,iç savaş/@civil war,ultron çağı/@age of ultron,=dune? ,x-men days of future past/geçmiş günler gelecek
+3|mov|=blade,the crow/kuzgun,maske/@the mask,=darkman,=hancock,=chronicle,=megamind,=dredd,=unbreakable/ölümsüz,=split,batman returns/batman dönüyor,=superman 1978,the incredible hulk
+4|mov|=the rocketeer,the phantom,mystery men,sky high,=super,=defendor,=brightburn,the spirit,=steel,=catwoman
+5|mov|the toxic avenger,=condorman,barb wire,captain america 1990,the meteor man,=blankman`},
+
+{id:'food',name:'Yemek & Mutfak',c:'#ffb347',hint:'Bir yemek, tatlı ya da yöresel lezzet',
+qs:`Herhangi bir yemek|*|
+Türk mutfağından bir yemek|tr|
+Dünya mutfağından bir yemek|dw|pizza:0,hamburger:0
+Tatlı|des|baklava:0,künefe:0
+Çorba|soup|mercimek çorbası:0
+Kebap çeşidi|keb|adana kebap:0,döner:0
+Yöresel Anadolu lezzeti|yor|
+İçecek|drk|çay:0,kahve:0,ayran:0
+Baharat ya da ot|spc|
+Meyve ya da sebze|veg|`,
+pool:`0|tr keb|kebap/@kebab,döner/doner
+0|dw|=pizza,makarna/pasta/spagetti/@spaghetti,hamburger/burger
+0|tr|pilav,köfte
+0|soup tr|çorba/@soup
+1|tr|lahmacun,mantı,börek,dolma,sarma,menemen,pide,kuru fasulye,simit,gözleme,çiğ köfte,sucuk
+1|tr des|baklava,künefe
+1|soup tr|mercimek çorbası,ezogelin çorbası/ezogelin,tarhana çorbası,yayla çorbası
+1|dw|=sushi/suşi,patates kızartması,=omlet,=hot dog/sosisli
+1|tr keb|adana kebap/adana,urfa kebap/urfa,iskender,şiş kebap/şiş,tavuk şiş
+2|tr|karnıyarık,imam bayıldı,hünkar beğendi,cacık,kumpir,kokoreç,midye dolma,tantuni,ıslak hamburger,içli köfte,kısır,su böreği,çılbır,mücver,patlıcan musakka/musakka
+2|tr des|aşure,sütlaç,kazandibi,revani,lokma,tulumba,şekerpare,tavuk göğsü,helva,lokum,kadayıf,güllaç,dondurma/maraş dondurması
+2|dw|=tiramisu,lazanya/@lasagna,=risotto,=paella,=taco,=falafel,=humus,=ramen,=burrito,=nachos,=cheesecake,=waffle,=pancake/krep
+2|dw des|=tiramisu,=cheesecake,=brownie,=sufle,=donut,=makaron,=crème brûlée/creme brulee
+2|soup tr|işkembe çorbası,domates çorbası,düğün çorbası,kelle paça çorbası/kelle paça
+2|soup dw|=minestrone,=gazpacho
+2|tr keb|beyti,testi kebabı,alinazik/ali nazik,patlıcan kebabı,cağ kebabı,tandır/kuzu tandır
+3|tr yor|keşkek,perde pilavı,hamsili pilav,kaygana,höşmerim,kuymak/mıhlama,tirit,etli ekmek,bazlama,kuzu kapama,hünkar,sıkma,çökertme kebabı,=arabaşı,=papara
+3|dw|ratatuy/@ratatouille,=pho,=kimchi/kimçi,=borş/borscht,gulaş/@goulash,=shakshuka/şakşuka,=dim sum,=bibimbap,=poutine,=haggis,kiş/@quiche,=bouillabaisse,=ceviche,=babagannuş,=muhammara,=pad thai,=fish and chips,=croissant/kruvasan,=fondü
+3|tr des|keşkül,zerde,cevizli sucuk/pestil,=höşmerim,kalburabastı,=irmik helvası,ayva tatlısı,kabak tatlısı,saray sarması,fıstıklı dürüm,katmer
+3|soup tr|tutmaç çorbası,=toyga/toyga çorbası,ekşili çorba,balık çorbası,un çorbası,ayran aşı
+3|tr keb|=çömlek kebabı,=orman kebabı,=kağıt kebabı,=tas kebabı,=halep işi,=simit kebabı
+4|tr yor|=keledoş,=hıngel,=cızlak,=kömbe,=herle,=ekşili köfte,kabak çiçeği dolması,=tutmaç,=kaçamak,=lalanga,=cimcik,=dızmana,=banduma,=haytalı,=şambabası,=gendime,=keşkek,=pişi,=kete,=çılbır
+4|dw|=lutefisk,=hakarl,=balut,=escamoles,=okonomiyaki,=takoyaki,=pierogi,=pelmeni,=jollof,=injera,=feijoada,=moqueca,=laksa,=rendang,=khachapuri/haçapuri,=pupusa,=arepa
+4|tr des|=sakızlı muhallebi,=haytalı,=şambabası,=kazandibi,=hurmalı? ,=zerde,=paşa lokumu,=kalbur? ,=hoşaf,=pelte
+4|soup tr|=kesme çorbası,=lebeniye,=mantar çorbası,=yuvalama
+4|tr keb|=kaburga dolması,=büryan,=perde kebabı? ,=hatay kebabı? ,=cartlak kebabı
+5|dw|=surströmming,=casu marzu,=natto,=durian? ,=hákarl,=kiviak,=century egg/yüzyıl yumurtası,=fugu,=shirako
+5|tr yor|=gendime,=kuşbaşılı pişi,=toyga çorbası,=arabaşı,=hıngel,=sırın,=kuymak,=sakala çarpan,=oruk,=kadınbudu köfte,=mumbar,=sübye? 
+5|soup tr|=beyran,=sakala çarpan,=mahluta,=lebeniye
+0|drk|çay/@tea,kahve/@coffee,=ayran
+1|drk|türk kahvesi,=limonata,=şalgam/şalgam suyu,=boza,salep/sahlep,=kola,meyve suyu,maden suyu/soda
+2|drk|=şerbet,=kefir,=matcha,=espresso,=cappuccino/kapuçino,=latte,=smoothie,=milkshake,sıcak çikolata,soğuk çay/ice tea,=kombucha
+3|drk|=kımız,demirhindi şerbeti,meyan şerbeti,menengiç kahvesi,dibek kahvesi,=mırra,chai latte,=lassi,=horchata,=mate,bubble tea
+4|drk|=kvass,=hardaliye,=gilaburu,kızılcık şerbeti,sumak şerbeti,=atole,=chicha,=tej,=affogato
+5|drk|=sahlab? ,=kava,=sujeonggwa,=tejuino,=sikhye,=doogh,=tepache,=bandrek
+0|spc|tuz/@salt,karabiber/@black pepper
+1|spc|pul biber,=kimyon,=nane,=kekik,=tarçın,=zencefil,=sarımsak,=maydanoz
+2|spc|=sumak,=zerdeçal,=köri,=karanfil,=yenibahar,defne yaprağı/defne,=fesleğen,=biberiye,=dereotu,=kişniş,isot/isot biber,=susam,çörek otu,muskat/küçük hindistan cevizi
+3|spc|=kakule,=safran,=anason,=rezene,=mahlep,=adaçayı,=tarhun,=mercanköşk,=paprika,hardal tohumu,=haşhaş,=ardıç,=vanilya
+4|spc|=çemen,damla sakızı/sakız,yıldız anason,=galangal,şeytan tersi/@asafoetida,=zahter,meyan kökü,=şambalile,=tonka,=kebabiye,=yaban mersini? 
+5|spc|cennet tanesi/@grains of paradise,=ajwain,=amchur,=epazote,=sansho,=kokum,uzun biber/@long pepper,=sumbala,=kaffir
+0|veg|elma/@apple,domates/@tomato,muz/@banana,patates/@potato
+1|veg|=portakal,=çilek,=karpuz,=kavun,=armut,=üzüm,=kiraz,=havuç,=soğan,=salatalık,=biber,=patlıcan,=ıspanak,=limon,=mandalina,=şeftali
+2|veg|=brokoli,=karnabahar,=enginar,=bamya,=pırasa,=kereviz,=kayısı,=erik,=incir,=nar,=ayva,=ananas,=mango,=kivi,=avokado,=böğürtlen,=ahududu,=vişne,=dut,=mantar,=fasulye,=bezelye,=marul
+3|veg|hindistan cevizi,=papaya,=greyfurt,yaban mersini,=pancar,=turp,=roka,=lahana,=kuşkonmaz,brüksel lahanası,=kabak,=balkabağı,trabzon hurması/cennet hurması,=muşmula,=kestane,malta eriği,=semizotu
+4|veg|=liçi,ejder meyvesi/@pitaya/@dragon fruit,yıldız meyvesi/@carambola,=guava,çarkıfelek/@passion fruit,=kumkuat,frenk üzümü,=alıç,=kuşburnu,=iğde,=hünnap,yer elması,kudret narı,=okra? ,=kolrabi
+5|veg|=rambutan,=mangostan,=durian,jak meyvesi/@jackfruit,=salak,=longan,=feijoa,=cherimoya,=pawpaw,=akee,=kiwano,=chayote`},
+
+{id:'myth',name:'Mitoloji',c:'#e8c35a',hint:'Tanrı, kahraman ya da efsanevi yaratık',
+qs:`Mitolojiden herhangi bir isim|*|
+Yunan ya da Roma mitolojisi|gr|zeus:0
+İskandinav mitolojisi|no|thor:0,odin:0
+Mısır mitolojisi|eg|ra:0,anubis:0
+Türk mitolojisi|tk|tepegöz:0,şahmeran:0
+Efsanevi yaratık|cr|ejderha:0
+Mezopotamya mitolojisi|mes|gılgamış:0
+Asya, Amerika ya da Afrika mitolojisi|as|am|af|
+Mitolojik kahraman ya da destan kahramanı|hr|herkül:0
+Tanrıça|gds|afrodit:0,athena:0`,
+pool:`0|gr|=zeus,herkül/herakles/@hercules,=medusa
+0|no|=thor
+0|cr|ejderha/@dragon
+1|gr|=poseidon,=hades,apollon/apollo,=athena,afrodit/@aphrodite,=ares,=hermes,pegasus,minotor/@minotaur
+1|no|=odin,=loki
+1|cr|anka/zümrüdüanka/feniks/@phoenix,=kraken,deniz kızı/@mermaid,pegasus,minotor/@minotaur,=medusa
+2|gr|=artemis,=hera,=demeter,=dionysos,persefone,=prometheus,aşil/@achilles,odysseus/@ulysses,truva atı,olimpos/@olympus,kerberos/@cerberus,kiklop/@cyclops,sfenks/@sphinx,kentaur/@centaur,=siren,hidra/@hydra
+2|cr|kerberos/@cerberus,tepegöz/kiklop/@cyclops,sfenks/@sphinx,kentaur/@centaur,=siren,hidra/@hydra,unicorn/tek boynuzlu at,=vampir,kurt adam/@werewolf
+2|eg|=ra,=anubis,=osiris,=isis,=horus
+2|no|=freya,=baldur,=tyr,valhalla
+2|tk|tepegöz,şahmeran,dede korkut
+3|gr|hefaistos,=hestia,=kronos,=gaia,=uranos,=nyks,=nemesis,tifon/@typhon,=perseus,=theseus,ikarus/@icarus,dedalus/@daedalus,=pandora,=hermes? ,kirke/@circe,=jason,argonotlar,=orfeus,=narkissos/narsist
+3|no|=heimdall,=fenrir,=jörmungandr,valkür/@valkyrie,=mjölnir,=frigg,=yggdrasil,ragnarok
+3|eg|=set,=thoth,=bastet,=sobek,=hathor,=ptah,=amon,=atum
+3|tk|=ülgen,=erlik,=umay,=tengri,=bozkurt,=asena,=kayra han,ergenekon
+3|cr|=kitsune,=golem,kimera/@chimera,=basilisk,grifon/@griffin,=harpi,=yeti,=goblin,=trol,=cin
+3|as|=amaterasu,=susanoo,=shiva,=vişnu,=brahma,=kali,=ganesha,=hanuman,sun wukong/maymun kral
+4|mes|=tiamat,=marduk,=enlil,=enki,inanna/@ishtar,gılgamış/@gilgamesh,=enkidu,=nergal,şamaş/@shamash,=humbaba
+4|am|=quetzalcoatl,=tezcatlipoca,=tlaloc,=kukulkan,=viracocha,=inti,=pachamama
+4|as|=garuda,=raijin,=fujin,=izanagi,=izanami,=nüwa,=pangu,=fuxi,=yama
+4|no|=ymir,=sleipnir,=surtr,=hel,=njord,=idun,=bragi,=vidar
+4|tk|=ay ata,=kün ana,albastı/alkarısı,=tulpar,=yel ana,=ötüken,=yer su,=kızagan,=kubay,=ak ana,=oğuz kağan
+4|cr|=behemot,=leviathan,=manticore,=wendigo,=banshee,=selkie,=kelpie,=gorgon,=kerberos
+4|gr|=ganymedes,=hekate,=eros,=psykhe,=adonis,=atlas,=morpheus,=hypnos,=thanatos,=charon,=tantalos,=sisifos
+5|mes|=ereshkigal,=tammuz,=ninhursag,=anu,=ea,=adad,=nabu,=ashur,=lamassu,=pazuzu,=kubaba
+5|am|=huitzilopochtli,=xipe totec,=chac,=hun hunahpu,=itzamna,=mictlantecuhtli,=coatlicue
+5|af|=mami wata,=anansi,=ogun,=eshu,=yemaya,papa legba,=shango,=oshun,=olodumare,=mwari
+5|as|=perun,=svarog,=veles,=ukko,=väinämöinen,=ilmarinen,=perkunas,=tangaroa,=maui,=pele,=rangi,=papatuanuku,=baku,=tengu
+5|tk|=kızagan,=etügen,=umay ana,=kara han,=yayık han,=mergen,=işbara,=körmös,=abası,=kam
+5|cr|=chupacabra,=jersey devil,=bunyip,=tarasque,=amphisbaena,=nuckelavee,=jörmungandr,=bahamut,=simurg,=huma,=karakoncolos,=alkarısı
+0|hr|herkül/herakles/@hercules
+1|hr|aşil/@achilles,=odysseus/ulysses,kral arthur/@king arthur,=köroğlu,robin hood
+2|hr|=perseus,=theseus,=jason,gılgamış/@gilgamesh,dede korkut,battal gazi,oğuz kağan,=mulan,=lancelot,=merlin
+3|hr|=beowulf,=siegfried,=sigurd,rüstem/@rostam,=manas,=alpamış,deli dumrul,bamsı beyrek,=basat,sun wukong,=roland,el cid
+4|hr|=cuchulainn,=gawain,=maui,=momotaro,=aeneas,=bellerophon,=atalanta,=orfeus,=sundiata,=hiawatha
+5|hr|=väinämöinen,=finn mccool,=ilya muromets,=yamato takeru,=rama,=arjuna,=lemminkäinen,=sohrab
+0|gds|afrodit/@aphrodite,=athena
+1|gds|=hera,=artemis,=isis,=freya,venüs/@venus
+2|gds|=demeter,persefone,=gaia,=hestia,=umay,=kali,=amaterasu,=minerva,=juno,=diana
+3|gds|=hekate,=nyks,=frigg,=hel,=idun,=bastet,=hathor,inanna/@ishtar,=durga,=lakshmi,=saraswati,=pele,=nike,=kybele
+4|gds|=nut,=maat,=sekhmet,=ereshkigal,=tiamat,=izanami,=nüwa,=pachamama,=yemaya,=oshun,ak ana,=parvati,=kubaba
+5|gds|=tlazolteotl,=coatlicue,=mami wata,=nerthus,=skadi,=sif,=brigid,=morrigan,=danu,=etügen`}
+];
+
+const RAND={id:'rand',name:'Rastgele',hint:'Her tur sürpriz bir kategori',c:'#f7ead6'};
+const norm=s=>s.toLocaleLowerCase('tr').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/ı/g,'i').replace(/[^a-z0-9]/g,'');
+const cap=(s,l)=>s.split(' ').map(w=>w?w[0].toLocaleUpperCase(l)+w.slice(1):w).join(' ');
+const TRL='abcçdefghıijklmnoöprsştuüvyz',ENL='abcdefghijklmnopqrstuvwxyz';
+function inGroups(f,tags){if(f.trim()==='*')return true;return f.split('|').some(g=>g.trim().split(/\s+/).every(t=>tags.has(t)))}
+function mkQ(c,text,hint,items,pick){ // pick(item) -> aliases to use or null
+ const map=new Map(),ents=new Set();
+ for(const e of items){const al=pick(e);if(!al||!al.length)continue;ents.add(e);for(const a of al){if(a.n&&!map.has(a.n))map.set(a.n,e)}}
+ return{text,hint,map,size:ents.size,cat:c};
+}
+CATS.forEach(c=>{
+ c.items=[];
+ c.pool.split('\n').forEach(l=>{l=l.trim();if(!l)return;const p=l.split('|');if(p.length<3)return;const tier=+p[0],tags=new Set(p[1].trim().split(/\s+/));
+  p.slice(2).join('|').split(',').forEach(it=>{it=it.trim();if(!it||it.includes('?'))return;const al=[];
+   it.split('/').forEach(a=>{a=a.trim();if(!a)return;let lang='tr';if(a[0]==='@'){lang='en';a=a.slice(1)}else if(a[0]==='='){lang='both';a=a.slice(1)}a=a.trim();if(a)al.push({a,lang,n:norm(a)})});
+   if(!al.length)return;const f=al.find(x=>x.lang!=='en')||al[0];
+   c.items.push({d:cap(f.a,f.lang==='en'?'en':'tr'),tier,tags,al,id:c.id+':'+[...tags][0]+':'+f.n})})});
+ c.Q=[];
+ c.qs.split('\n').forEach(l=>{l=l.trim();if(!l)return;const p=l.split('|');const text=p[0],ov=p[p.length-1],f=p.slice(1,-1).join('|');
+  const om=new Map();ov.split(',').forEach(x=>{const [k,v]=x.split(':');if(k&&v!==undefined)om.set(norm(k),+v)});
+  const q=mkQ(c,text,c.hint,c.items.filter(e=>inGroups(f,e.tags)),e=>e.al);
+  q.tierOf=e=>{for(const a of e.al)if(om.has(a.n))return om.get(a.n);return e.tier};
+  if(q.size>=6)c.Q.push(q)});
+ (c.letters||[]).forEach(([lang,tpl,hint])=>{
+  for(const L of(lang==='en'?ENL:TRL)){
+   const ok=a=>lang==='en'?(a.lang!=='tr'&&a.a.toLowerCase().startsWith(L)):(a.lang!=='en'&&a.a.toLocaleLowerCase('tr').startsWith(L));
+   const q=mkQ(c,tpl.replace('{L}',L.toLocaleUpperCase(lang==='en'?'en':'tr')),hint,c.items,e=>e.al.filter(ok));
+   q.letter=L;q.lang=lang;q.tierOf=e=>e.tier;
+   if(q.size>=10)c.Q.push(q)}});
+ c.Q.forEach((q,i)=>q.key=c.id+'#'+i);
+});
+
+function lev(a,b,max){if(Math.abs(a.length-b.length)>max)return max+1;let prev=[];for(let j=0;j<=b.length;j++)prev[j]=j;
+ for(let i=1;i<=a.length;i++){const cur=[i];let mn=i;for(let j=1;j<=b.length;j++){cur[j]=Math.min(prev[j]+1,cur[j-1]+1,prev[j-1]+(a[i-1]===b[j-1]?0:1));if(cur[j]<mn)mn=cur[j]}if(mn>max)return max+1;prev=cur}return prev[b.length]}
+function match(Q,raw){
+ const n=norm(raw);if(!n)return null;
+ if(Q.letter&&n[0]!==norm(Q.letter)[0])return{err:'letter'};
+ let e=Q.map.get(n),fix=false;
+ if(!e)for(const s of['lar','ler','es','s'])if(n.length>s.length+2&&n.endsWith(s)){e=Q.map.get(n.slice(0,-s.length));if(e)break}
+ // yazım hatası toleransı: 4+ harfte 1 harf, 8+ harfte 2 harf
+ if(!e&&n.length>=4){const mx=n.length>=8?2:1;let best=mx+1;for(const[k,v]of Q.map){if(k.length<4)continue;const d=lev(n,k,Math.min(mx,k.length>=8?2:1));if(d<best){best=d;e=v;if(d===1&&mx===1)break}}if(e)fix=true}
+ return e?{e,tier:Q.tierOf(e),fix}:{err:'cat'};
+}
+
+/* ---------- Karakterler ---------- */
+const CH={
+ batuhan:{name:'Batuhan',desc:'Esmer, kıvırcık saçlı, ince ve uzun',h:1,bw:.2,skin:'#a8724b',hair:'#1a120d',style:'curly',r:.1},
+ sefer:{name:'Sefer',desc:'İri yapılı, Batuhan\'dan biraz kısa',h:.92,bw:.31,skin:'#e6b088',hair:'#4a2e1b',style:'short',r:.115,beard:1},
+ emir:{name:'Emir',desc:'Sarı saçlı, ince ve uzun, Sefer boyunda',h:.92,bw:.19,skin:'#f3c9a3',hair:'#f4cf45',style:'blond',r:.1}};
+
+function rr(g,x,y,w,h,r){g.beginPath();g.roundRect?g.roundRect(x,y,w,h,r):g.rect(x,y,w,h)}
+function stripes(g,x,y,w,h,U){g.save();rr(g,x,y,w,h,Math.min(w,h)*.25);g.clip();g.fillStyle='#f1e6d0';g.fillRect(x,y,w,h);g.fillStyle='#2a2422';const s=U*.055;for(let yy=y+s*.5;yy<y+h;yy+=s*2)g.fillRect(x,yy,w,s);g.restore()}
+/* a = kazma açısı (radyan), U = boy 1.0 için piksel */
+function drawThief(g,c,x,y,U,a,o={}){
+ const H=c.h*U,bw=c.bw*U,r=c.r*U,legH=.42*H,torT=y-.8*H,lw=Math.max(U*.07,bw*.36);
+ // bacaklar
+ stripes(g,x-bw*.42,y-legH,lw,legH,U);stripes(g,x+bw*.42-lw,y-legH,lw,legH,U);
+ g.fillStyle='#2b1d16';rr(g,x-bw*.46-U*.02,y-U*.05,lw+U*.05,U*.05,U*.02);g.fill();rr(g,x+bw*.42-lw,y-U*.05,lw+U*.06,U*.05,U*.02);g.fill();
+ // gövde
+ stripes(g,x-bw/2,torT,bw,.4*H,U);
+ g.fillStyle='#ff6b2c';rr(g,x-bw*.18,torT+.12*H,bw*.36,U*.07,U*.015);g.fill();
+ g.fillStyle='#1d0f08';g.font=`800 ${Math.max(6,U*.05)}px Rubik,sans-serif`;g.textAlign='center';g.textBaseline='middle';g.fillText('07',x,torT+.12*H+U*.036);
+ // kazma
+ const sx=x+bw*.12,sy=torT+U*.05,dx=Math.cos(a),dy=Math.sin(a),hx=sx+dx*U*.28,hy=sy+dy*U*.28;
+ const ex=hx+dx*U*.4,ey=hy+dy*U*.4,px=-dy,py=dx;
+ g.lineCap='round';g.strokeStyle='#8a5a32';g.lineWidth=U*.04;g.beginPath();g.moveTo(hx-dx*U*.08,hy-dy*U*.08);g.lineTo(ex,ey);g.stroke();
+ g.strokeStyle='#b9c0c9';g.lineWidth=U*.045;g.beginPath();g.moveTo(ex+px*U*.17-dx*U*.06,ey+py*U*.17-dy*U*.06);g.quadraticCurveTo(ex+dx*U*.07,ey+dy*U*.07,ex-px*U*.17-dx*U*.06,ey-py*U*.17-dy*U*.06);g.stroke();
+ // kollar
+ g.strokeStyle='#f1e6d0';g.lineWidth=Math.max(U*.06,bw*.22);
+ g.beginPath();g.moveTo(x-bw*.38,sy+U*.02);g.lineTo(hx,hy);g.stroke();
+ g.beginPath();g.moveTo(sx+bw*.3,sy+U*.02);g.lineTo(hx,hy);g.stroke();
+ g.fillStyle=c.skin;g.beginPath();g.arc(hx,hy,U*.035,0,7);g.fill();
+ // boyun ve kafa
+ const hcx=x+r*.1,hcy=torT-r*.85;
+ g.fillStyle=c.skin;g.fillRect(x-r*.3,torT-r*.3,r*.6,r*.45);
+ g.beginPath();g.arc(hcx,hcy,r,0,7);g.fill();
+ g.fillStyle=c.skin;g.beginPath();g.arc(hcx-r*.95,hcy+r*.1,r*.22,0,7);g.fill();
+ // saç
+ g.fillStyle=c.hair;
+ if(c.style==='curly'){g.beginPath();g.arc(hcx,hcy-r*.15,r*1.02,Math.PI*1.02,Math.PI*1.98);g.fill();
+  for(let i=0;i<11;i++){const t=Math.PI*(.95+i*.115);g.beginPath();g.arc(hcx+Math.cos(t)*r*1.02,hcy-r*.1+Math.sin(t)*r*1.02,r*.34,0,7);g.fill()}}
+ else if(c.style==='short'){g.beginPath();g.arc(hcx,hcy-r*.05,r*1.04,Math.PI*1.05,Math.PI*1.95);g.lineTo(hcx+r*.9,hcy-r*.25);g.lineTo(hcx-r*.95,hcy-r*.1);g.fill();g.fillRect(hcx-r*1.02,hcy-r*.3,r*.22,r*.55)}
+ else{g.beginPath();g.arc(hcx,hcy-r*.1,r*1.08,Math.PI*.98,Math.PI*2.02);g.fill();
+  g.beginPath();g.moveTo(hcx-r*1.05,hcy-r*.1);g.quadraticCurveTo(hcx+r*.1,hcy-r*1.6,hcx+r*1.15,hcy-r*.05);g.quadraticCurveTo(hcx+r*.4,hcy-r*.75,hcx-r*.2,hcy-r*.35);g.fill();
+  g.fillRect(hcx-r*1.08,hcy-r*.2,r*.26,r*.75)}
+ if(c.beard){g.fillStyle='rgba(74,46,27,.45)';g.beginPath();g.arc(hcx+r*.1,hcy+r*.15,r*.85,.15,Math.PI-.15);g.fill()}
+ // yüz
+ const blink=o.t&&(o.t%3200)<120;g.fillStyle='#1d120c';
+ for(const ox of[.12,.55]){if(blink)g.fillRect(hcx+r*ox-r*.1,hcy-r*.02,r*.2,r*.06);else{g.beginPath();g.arc(hcx+r*ox,hcy,r*.1,0,7);g.fill()}}
+ g.strokeStyle='#1d120c';g.lineWidth=Math.max(1.2,r*.09);g.beginPath();
+ if(o.happy)g.arc(hcx+r*.35,hcy+r*.28,r*.28,.1,Math.PI-.1);else g.arc(hcx+r*.35,hcy+r*.3,r*.2,.3,Math.PI-.3);g.stroke();
+ g.fillStyle='rgba(255,110,110,.35)';g.beginPath();g.arc(hcx+r*.78,hcy+r*.28,r*.15,0,7);g.fill();
+ // isim etiketi
+ if(o.name!==false){const fs=Math.max(11,U*.13);g.font=`800 ${fs}px Rubik,sans-serif`;const tw=g.measureText(c.name).width+fs;
+  const ly=hcy-r*1.5-fs*1.1;g.fillStyle=o.gold?'#ffd23f':'rgba(255,248,235,.95)';rr(g,x-tw/2,ly-fs*.7,tw,fs*1.4,fs*.7);g.fill();
+  g.fillStyle='#2a1208';g.textAlign='center';g.textBaseline='middle';g.fillText(c.name,x,ly+fs*.04)}
+}
+
+/* ---------- Ses ---------- */
+let AC=null,muted=false;
+function ac(){if(!AC){try{AC=new(window.AudioContext||window.webkitAudioContext)()}catch(e){}}if(AC&&AC.state==='suspended')AC.resume().catch(()=>{});return AC}
+function tone(f,dur,type='sine',vol=.12,when=0,to=0){if(!AC||muted)return;const t=AC.currentTime+when,o=AC.createOscillator(),gn=AC.createGain();o.type=type;o.frequency.setValueAtTime(f,t);if(to)o.frequency.exponentialRampToValueAtTime(to,t+dur);gn.gain.setValueAtTime(vol,t);gn.gain.exponentialRampToValueAtTime(.001,t+dur);o.connect(gn).connect(AC.destination);o.start(t);o.stop(t+dur+.05)}
+let NB=null;
+function noise(dur,freq,vol,when=0,type='lowpass',dest){if(!AC||muted)return;if(!NB){NB=AC.createBuffer(1,AC.sampleRate,AC.sampleRate);const d=NB.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1}
+ const t=AC.currentTime+when,s=AC.createBufferSource();s.buffer=NB;const f=AC.createBiquadFilter();f.type=type;f.frequency.value=freq;const gn=AC.createGain();gn.gain.setValueAtTime(vol,t);gn.gain.exponentialRampToValueAtTime(.001,t+dur);s.connect(f).connect(gn).connect(dest||AC.destination);s.start(t,Math.random()*.5);s.stop(t+dur+.05)}
+/* kazma darbesi: katman derinleştikçe ses sertleşir */
+function thunk(m=0){if(!AC||muted)return;const hard=Math.min(1,m/900);noise(.13,500+hard*1800,.32);tone(95-hard*30,.13,'sine',.2);if(hard>.3)tone(1800+Math.random()*600,.06,'square',.03*hard)}
+const sfx={
+ key(){if(!AC||muted)return;tone(1100+Math.random()*500,.03,'square',.025);noise(.02,4000,.04,0,'highpass')},
+ back(){tone(500,.04,'square',.025,0,350)},
+ click(){tone(660,.05,'triangle',.08);tone(990,.05,'triangle',.05,.03)},
+ dup(){tone(440,.08,'sine',.12);tone(440,.08,'sine',.12,.12)},
+ start(){[392,523,659,784].forEach((f,i)=>tone(f,.14,'square',.05,i*.07));noise(.3,6000,.05,.28,'highpass')},
+ end(){tone(880,.4,'triangle',.12,0,660);tone(660,.5,'triangle',.1,.25,440);noise(.5,300,.15,.1)},
+ win(){[523,659,784,1046,784,1046,1318].forEach((f,i)=>tone(f,.22,'triangle',.11,i*.11))},
+ lose(){[392,370,349,330].forEach((f,i)=>tone(f,.35,'sawtooth',.06,i*.25,f*.97))}
+};
+/* her nadirlik kendi sesi */
+function ding(t){
+ if(t===0){[311,293,277,247].forEach((f,i)=>tone(f,i===3?.6:.22,'sawtooth',.07,i*.2,i===3?200:f*.97));return} // "vah vah" trombon
+ if(t===1){tone(660,.15,'triangle',.13);tone(990,.18,'triangle',.08,.06);return}
+ if(t===2){tone(587,.14,'triangle',.13);tone(880,.2,'triangle',.12,.08);tone(1175,.25,'sine',.06,.16);return}
+ if(t===3){[523,659,784,1046].forEach((f,i)=>tone(f,.2,'triangle',.11,i*.06));noise(.3,8000,.04,.2,'highpass');return}
+ if(t===4){[440,554,659,880,1109].forEach((f,i)=>tone(f,.25,'square',.05,i*.06));[1760,2217,2637].forEach((f,i)=>tone(f,.4,'sine',.05,.3+i*.07));return}
+ // aşırı nadir: fanfar + altın çan yağmuru
+ [523,659,784,1046].forEach((f,i)=>{tone(f,.18,'square',.06,i*.09);tone(f/2,.18,'sawtooth',.04,i*.09)});
+ tone(1046,.7,'square',.06,.38);tone(1318,.7,'square',.05,.38);tone(1568,.7,'square',.05,.38);
+ for(let i=0;i<10;i++)tone(2000+Math.random()*2200,.35,'sine',.05,.45+i*.07);
+}
+function buzz(){tone(150,.25,'sawtooth',.09,0,95);tone(156,.25,'square',.05,0,100)}
+function tick(){tone(1320,.06,'square',.05);noise(.04,5000,.06,0,'highpass')}
+
+/* ---------- Arka plan müziği: gergin bir "firar" ritmi ---------- */
+const MUS={on:true,gain:null,timer:null,step:0,next:0,bpm:112};
+const BASS=[45,0,45,48,0,45,52,0,45,0,45,48,0,43,44,0],LEAD=[69,0,0,72,0,0,76,0,74,0,72,0,0,71,0,0];
+const mf=n=>440*2**((n-69)/12);
+function mnote(f,t,dur,type,vol){const o=AC.createOscillator(),g2=AC.createGain();o.type=type;o.frequency.value=f;g2.gain.setValueAtTime(vol,t);g2.gain.exponentialRampToValueAtTime(.001,t+dur);o.connect(g2).connect(MUS.gain);o.start(t);o.stop(t+dur+.05)}
+function mstep(t){const s=MUS.step%16,bar=Math.floor(MUS.step/16)%4,tr=[0,0,3,-2][bar];
+ if(s%4===0){const o=AC.createOscillator(),g2=AC.createGain();o.frequency.setValueAtTime(140,t);o.frequency.exponentialRampToValueAtTime(40,t+.15);g2.gain.setValueAtTime(.5,t);g2.gain.exponentialRampToValueAtTime(.001,t+.2);o.connect(g2).connect(MUS.gain);o.start(t);o.stop(t+.25)}
+ if(s%2===0)noise(.04,7000,s%4===2?.12:.06,t-AC.currentTime,'highpass',MUS.gain);
+ if(s===4||s===12)noise(.12,1800,.18,t-AC.currentTime,'bandpass',MUS.gain);
+ if(BASS[s])mnote(mf(BASS[s]+tr),t,.18,'sawtooth',.09);
+ if(LEAD[s]&&bar%2===1)mnote(mf(LEAD[s]+tr),t,.22,'triangle',.05);
+ MUS.step++}
+function musicStart(){if(!ac()||MUS.timer)return;if(!MUS.gain){MUS.gain=AC.createGain();const lp=AC.createBiquadFilter();lp.type='lowpass';lp.frequency.value=2600;MUS.gain.connect(lp).connect(AC.destination)}
+ MUS.gain.gain.value=MUS.on&&!muted?.22:0;MUS.next=AC.currentTime+.05;
+ MUS.timer=setInterval(()=>{while(MUS.next<AC.currentTime+.12){if(MUS.on&&!muted)mstep(MUS.next);else MUS.step++;MUS.next+=60/MUS.bpm/4}},25)}
+function musicVol(){if(MUS.gain)MUS.gain.gain.setTargetAtTime(MUS.on&&!muted?.22:0,AC.currentTime,.1)}
+
+/* ---------- Kurulum ---------- */
+let sel={cat:null,rounds:3,ch:null};
+function step(n){[1,2,3].forEach(i=>{$('st'+i).hidden=i!==n;$('sd'+i).className=i===n?'on':i<n?'done':''})}
+$('cats').innerHTML=[...CATS,RAND].map(c=>`<button class="cat" data-id="${c.id}" style="--c:${c.c}"><strong>${c.name}</strong><small>${c.hint}</small><i>${c.Q?c.Q.length+' farklı soru · '+c.items.length+' cevap':'Her tur farklı kategori ve soru'}</i></button>`).join('');
+$('cats').onclick=e=>{const b=e.target.closest('.cat');if(!b)return;ac();sel.cat=b.dataset.id;step(2);$('sel2').innerHTML='Kategori: <b>'+catOf(sel.cat).name+'</b>'};
+$('rounds').innerHTML=Array.from({length:10},(_,i)=>`<button data-n="${i+1}">${i+1}</button>`).join('');
+function markRounds(){[...$('rounds').children].forEach(b=>b.classList.toggle('on',+b.dataset.n===sel.rounds))}
+markRounds();
+$('rounds').onclick=e=>{const b=e.target.closest('button');if(!b)return;sel.rounds=+b.dataset.n;markRounds()};
+$('back2').onclick=()=>step(1);
+$('next2').onclick=()=>{step(3);$('sel3').innerHTML='Kategori: <b>'+catOf(sel.cat).name+'</b> · <b>'+sel.rounds+' tur</b>'};
+$('back3').onclick=()=>{if(sel.join){sel.join=null;resetStep3();step(1)}else step(2)};
+$('chars').innerHTML=Object.entries(CH).map(([k,c])=>`<button class="char" data-k="${k}"><canvas data-k="${k}"></canvas><strong>${c.name}</strong><small>${c.desc}</small></button>`).join('');
+$('chars').onclick=e=>{const b=e.target.closest('.char');if(!b)return;sel.ch=b.dataset.k;[...$('chars').children].forEach(x=>x.classList.toggle('on',x===b));$('go').disabled=false;$('joinb').disabled=false};
+$('go').onclick=()=>{ac();startGame()};
+const catOf=id=>id==='rand'?RAND:CATS.find(c=>c.id===id);
+
+function drawPreviews(now){
+ document.querySelectorAll('#chars canvas').forEach(cv=>{
+  const w=cv.clientWidth,h=cv.clientHeight;if(!w)return;const dpr=Math.min(2,devicePixelRatio||1);
+  if(cv.width!==Math.round(w*dpr)){cv.width=Math.round(w*dpr);cv.height=Math.round(h*dpr)}
+  const g=cv.getContext('2d');g.setTransform(dpr,0,0,dpr,0,0);
+  g.fillStyle='#575c6b';g.fillRect(0,0,w,h);g.strokeStyle='#474b58';g.lineWidth=1.5;
+  for(let r=0;r*16<h;r++)for(let x=-(r%2)*18;x<w;x+=36)g.strokeRect(x+1,r*16+1,34,14);
+  g.fillStyle='#6d4a2c';g.fillRect(0,h*.86,w,h);
+  const k=cv.dataset.k,on=sel.ch===k,t=now/1000;
+  const a=on?(-.9+Math.sin(t*6)*1.1):-1.05+Math.sin(t*1.6+k.length)*.06;
+  drawThief(g,CH[k],w*.44,h*.88+(on?Math.abs(Math.sin(t*6))*-3:0),h*.62,a,{t:now+k.length*900,happy:on});
+ });
+}
+
+/* ---------- Oyun durumu ---------- */
+const S={};let view='setup';
+function startGame(o={}){
+ Object.assign(S,{race:!!o.race,gid:o.seed||0,rng:o.race?mulberry(o.seed):Math.random,done:false,usedQ:new Set(),lastCat:null,round:0,score:0,shown:0,meters:0,answers:[],rounds:[],running:false,cat:null,used:null,end:0,lastTick:0});
+ resetWorld();
+ $('setup').hidden=true;$('sum').hidden=true;$('game').hidden=false;view='game';
+ $('legend').innerHTML=TIERS.slice().reverse().map(t=>`<div style="--d:${t.c}"><b>${t.n}</b><span>${t.p.toLocaleString('tr')} p · ${t.m} m</span></div>`).join('');
+ showInter();
+}
+function pickQ(){
+ const pool=sel.cat==='rand'?CATS:[catOf(sel.cat)];
+ let qs=pool.flatMap(c=>c.Q).filter(q=>!S.usedQ.has(q.key));
+ if(!qs.length){S.usedQ.clear();qs=pool.flatMap(c=>c.Q)}
+ if(sel.cat==='rand'){const cs=pool.filter(c=>c!==S.lastCat&&c.Q.some(q=>!S.usedQ.has(q.key)));const c=cs.length?cs[S.rng()*cs.length|0]:pool[0];S.lastCat=c;const cq=c.Q.filter(q=>!S.usedQ.has(q.key));qs=cq.length?cq:c.Q}
+ const q=qs[S.rng()*qs.length|0];S.usedQ.add(q.key);return q;
+}
+function showInter(){
+ const q=pickQ(),c=q.cat;S.q=q;S.cat=c;
+ const prev=S.rounds[S.rounds.length-1];
+ $('icard').innerHTML=`<small>Tur ${S.round+1} / ${sel.rounds}</small><span class="tag" style="--cc:${c.c}">${c.name}</span><h2>${esc(q.text)}</h2><p>${q.hint}. 30 saniye boyunca yazabildiğin kadar yaz.${prev?`<br>Geçen tur: <b style="color:var(--gold)">+${prev.score.toLocaleString('tr')} puan</b>, ${prev.meters} m`:''}</p>${S.race?`<div class="cd" id="icount"></div><button class="btn main" id="startR">Hazırım</button><ol class="board" id="iboard"></ol>`:`<button class="btn main" id="startR">Başla</button>`}`;
+ $('inter').hidden=false;
+ $('startR').onclick=S.race?()=>{ac();const i=$('in');i.disabled=false;i.readOnly=true;i.focus();$('startR').textContent='Hazırsın!';$('startR').disabled=true}:()=>startRound();
+ if(S.race)renderBoards();
+}
+function startRound(st){
+ ac();$('inter').hidden=true;
+ S.used=new Set();S.cur={cat:S.q.text,score:0,meters:0,ok:0,bad:0};
+ $('catlbl').textContent=S.cat.name;$('catname').textContent=S.q.text;$('cathint').textContent=S.q.hint;$('catbar').style.setProperty('--cc',S.cat.c);
+ $('rnd').textContent=(S.round+1)+'/'+sel.rounds;$('list').innerHTML='';$('fb').textContent='';$('fb').className='';
+ S.end=(st||performance.now())+30000;S.running=true;S.lastTick=0;MUS.bpm=112;musicStart();sfx.start();
+ const i=$('in');i.disabled=false;i.readOnly=false;i.value='';i.focus();
+}
+function endRound(){
+ S.running=false;if(S.race)$('in').readOnly=true;else{$('in').disabled=true;$('in').blur()}MUS.bpm=104;sfx.end();
+ S.rounds.push(S.cur);S.round++;
+ pop('Süre doldu!','',S.cur.ok+' doğru cevap');
+ setTimeout(()=>{if(S.round<sel.rounds)showInter();else finish()},1500);
+}
+function finish(){
+ S.done=true;
+ $('icard').innerHTML=`<small>Son tur bitti</small><h2>Son kazılar…</h2><p>${CH[sel.ch].name} kuyruktaki kazıları bitiriyor.</p><div class="dots"><i></i><i></i><i></i></div>`;
+ $('inter').hidden=false;
+ const wait=()=>{if(D.cur||D.queue.length)setTimeout(wait,200);else{$('inter').hidden=true;showSummary()}};wait();
+}
+
+/* ---------- Cevap gönderme ---------- */
+const ZAH=['Bunu gardiyan bile biliyordu.','Kaşıkla kazsan daha hızlıydı.','Hırsız esnedi.','Biraz daha cesur ol!','1 metre, o da sırf ayıp olmasın diye.'];
+$('f').onsubmit=e=>{e.preventDefault();submit()};
+$('dig').addEventListener('pointerdown',e=>e.preventDefault());
+function warn(msg){const fb=$('fb');fb.className='warn';fb.textContent=msg;const i=$('in');i.classList.remove('shake');void i.offsetWidth;i.classList.add('shake');buzz()}
+$('in').addEventListener('input',e=>{if((e.inputType||'').startsWith('delete'))sfx.back();else sfx.key()});
+function submit(){
+ if(!S.running)return;const i=$('in'),raw=i.value.trim();i.value='';i.focus();if(!raw)return;
+ const r=match(S.q,raw);
+ if(!r)return;
+ if(r.err){S.cur.bad++;addChip(raw,null);pop('Hatalı cevap!','bad');warn(r.err==='letter'?'Hatalı cevap: "'+raw+'" '+S.q.letter.toLocaleUpperCase('tr')+' harfiyle başlamıyor. 0 puan.':'Hatalı cevap: "'+raw+'" bu soruya uymuyor. 0 puan.');return}
+ const e=r.e;
+ if(S.used.has(e.id)){warn(e.d+' bu turda zaten sayıldı.');sfx.dup();return}
+ S.used.add(e.id);const tr=r.tier,t=TIERS[tr];
+ S.score+=t.p;S.meters+=t.m;S.cur.score+=t.p;S.cur.meters+=t.m;S.cur.ok++;
+ S.answers.push({w:e.d,tier:tr,cat:S.q.text});
+ addChip(e.d,t.c);
+ const fb=$('fb');fb.className='';fb.innerHTML=`<span class="t" style="background:${t.c}">${t.n}</span>${esc(e.d)} · +${t.p.toLocaleString('tr')} puan · ${t.m} m${r.fix?` <span style="color:var(--mute)">(düzeltildi: “${esc(raw)}” → ${esc(e.d)})</span>`:''}`;
+ if(tr===0)pop('Zahmet ettin!','zahmet',ZAH[Math.random()*ZAH.length|0]);
+ else if(tr===5){pop('AŞIRI NADİR!','gold','+10.000 · 100 m');const f=$('flash');f.classList.remove('on');void f.offsetWidth;f.classList.add('on')}
+ else pop('+'+t.p.toLocaleString('tr'),'',t.n,t.c);
+ ding(tr);
+ D.queue.push({tier:tr,m:t.m,dur:t.d});
+}
+const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function addChip(w,c){const s=document.createElement('span');s.textContent=w;if(c)s.style.setProperty('--d',c);else{s.className='x';s.style.setProperty('--d','#7d6a5c')}$('list').prepend(s)}
+function pop(big,cls,small,color){const d=document.createElement('div');d.className='popup '+cls;const b=document.createElement('big');b.textContent=big;if(color)b.style.color=color;d.append(b);if(small){const s=document.createElement('small');s.textContent=small;d.append(s)}
+ d.style.left=(cls?50:40+Math.random()*20)+'%';$('pops').append(d);setTimeout(()=>d.remove(),1650)}
+$('mute').onclick=()=>{muted=!muted;$('mute').classList.toggle('off',muted);ac();musicVol()};
+$('mus').onclick=()=>{MUS.on=!MUS.on;$('mus').classList.toggle('off',!MUS.on);musicStart();musicVol()};
+document.addEventListener('pointerdown',e=>{const b=e.target.closest('button');if(b&&b.id!=='dig'&&b.id!=='mute'){ac();sfx.click()}},true);
+
+/* ---------- Kazı motoru ve dünya ---------- */
+const PX=2.6,CELL=220,LAYERS=[[0,'Toprak','#6d4a2c'],[25,'Kil','#8b5a3a'],[100,'Kumtaşı','#a57b4c'],[250,'Kireçtaşı','#8b8678'],[500,'Granit','#5d5f6d'],[900,'Bazalt','#3b3a46'],[1500,'Manto','#7b3020'],[3000,'Dış çekirdek','#b8461b'],[6000,'İç çekirdek','#e0912c']];
+const D={queue:[],cur:null,depth:0,cam:-CELL-10,parts:[]};
+function resetWorld(){D.queue=[];D.cur=null;D.depth=0;D.cam=-CELL-10;D.parts=[]}
+const layerAt=m=>{let l=LAYERS[0];for(const x of LAYERS)if(m>=x[0])l=x;return l};
+const hf=i=>{const x=Math.sin(i*127.1+311.7)*43758.5453;return x-Math.floor(x)};
+function burst(x,y,n,gold,col){for(let i=0;i<n;i++)D.parts.push({x,y,vx:(Math.random()-.5)*240,vy:-60-Math.random()*200,l:.5+Math.random()*.5,s:2+Math.random()*3.5,c:gold&&Math.random()<.7?(Math.random()<.5?'#ffd23f':'#fff3b0'):col,g:gold})}
+
+let pickA=-1.05;
+function updateDig(now,dt){
+ if(!D.cur&&D.queue.length){D.cur=D.queue.shift();D.cur.t0=now;D.cur.from=D.depth;D.cur.n=Math.max(2,Math.round(D.cur.dur/430));D.cur.ls=-1;
+  if(D.cur.tier===5)burst(W/2,D.depth*PX-30,40,true,'#ffd23f')}
+ const c=D.cur;
+ if(c){const p=Math.min(1,(now-c.t0)/c.dur),n=c.n,q=(p*n)%1;
+  D.depth=c.from+c.m*(p-Math.sin(2*Math.PI*p*n)/(2*Math.PI*n));
+  pickA=q<.45?-2.1+3.3*(q/.45)**2:1.2-3.3*((q-.45)/.55);
+  const s=Math.floor(p*n-.45);
+  if(s>c.ls&&p<1){c.ls=s;thunk(D.depth);burst(W/2+26,D.depth*PX-2,c.tier===5?16:9,c.tier===5,layerAt(D.depth)[2])}
+  if(c.tier===5&&Math.random()<.5)D.parts.push({x:W/2+(Math.random()-.5)*60,y:D.depth*PX-Math.random()*70,vx:0,vy:-30,l:.6,s:2+Math.random()*2,c:'#ffe98a',g:1});
+  if(p>=1){D.depth=c.from+c.m;D.cur=null}}
+ else pickA+=(-1.05+Math.sin(now/600)*.05-pickA)*Math.min(1,dt*6);
+ for(const q of D.parts){q.l-=dt;q.x+=q.vx*dt;q.y+=q.vy*dt;q.vy+=(q.g?120:520)*dt}
+ D.parts=D.parts.filter(q=>q.l>0);
+ const feet=D.depth*PX,target=Math.max(-CELL-10,feet-H*.6);
+ D.cam+=(target-D.cam)*Math.min(1,dt*4);
+}
+
+const cv=$('cv'),g=cv.getContext('2d');let W=300,H=500,DPR=1;
+const ro=new ResizeObserver(()=>{const r=cv.parentElement.getBoundingClientRect();W=r.width;H=r.height;DPR=Math.min(2,devicePixelRatio||1);cv.width=Math.round(W*DPR);cv.height=Math.round(H*DPR)});
+ro.observe(cv.parentElement);
+
+function drawCell(){
+ const top=-CELL;
+ g.fillStyle='#0b0d14';g.fillRect(0,D.cam-5,W,top-D.cam+5);
+ g.fillStyle='#575c6b';g.fillRect(0,top,W,CELL);
+ g.strokeStyle='#4a4e5c';g.lineWidth=2;
+ for(let r=0;r*18<CELL;r++)for(let x=-(r%2)*22;x<W;x+=44){g.strokeRect(x+1,top+r*18+1,42,16);if(hf(r*31+x)<.15){g.fillStyle='rgba(0,0,0,.12)';g.fillRect(x+2,top+r*18+2,40,14)}}
+ // pencere
+ const ww=Math.min(70,W*.2),wx=W*.66,wy=top+26,wh=ww*.8;
+ g.fillStyle='#1a2347';g.fillRect(wx,wy,ww,wh);g.fillStyle='#f4e7b0';g.beginPath();g.arc(wx+ww*.7,wy+wh*.32,ww*.13,0,7);g.fill();
+ g.fillStyle='#fff';for(let i=0;i<4;i++)g.fillRect(wx+hf(i)*ww,wy+hf(i+9)*wh,1.5,1.5);
+ g.fillStyle='#2a2d36';for(let i=0;i<=4;i++)g.fillRect(wx+i*(ww/4)-2,wy,4,wh);g.strokeStyle='#3a3e4a';g.lineWidth=4;g.strokeRect(wx,wy,ww,wh);
+ // tabela
+ g.fillStyle='#c9a227';rr(g,12,top+22,78,24,5);g.fill();g.fillStyle='#2a1208';g.font='800 13px Rubik,sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText('HÜCRE 7',51,top+34);
+ // lamba
+ const lg=g.createRadialGradient(W/2,top+20,2,W/2,top+20,110);lg.addColorStop(0,'rgba(255,230,160,.35)');lg.addColorStop(1,'rgba(255,230,160,0)');g.fillStyle=lg;g.fillRect(0,top,W,CELL);
+ g.strokeStyle='#222';g.lineWidth=2;g.beginPath();g.moveTo(W/2,top);g.lineTo(W/2,top+14);g.stroke();g.fillStyle='#ffeaa0';g.beginPath();g.arc(W/2,top+19,6,0,7);g.fill();
+ // yatak
+ const bx=10,bwid=W*.3;g.fillStyle='#7d5a3c';g.fillRect(bx,-30,bwid,10);g.fillRect(bx,-30,5,30);g.fillRect(bx+bwid-5,-30,5,30);
+ g.fillStyle='#c9c2b0';rr(g,bx,-42,bwid,13,4);g.fill();g.fillStyle='#efeae0';rr(g,bx+3,-50,bwid*.3,10,5);g.fill();
+ // tuvalet
+ const tx=W-40;g.fillStyle='#cfd5dc';rr(g,tx,-38,24,14,6);g.fill();g.fillRect(tx+6,-26,12,26);rr(g,tx+12,-58,14,22,3);g.fill();
+ // zemin
+ g.fillStyle='#7c7f88';g.fillRect(0,0,W,10);
+}
+
+function drawWorld(now){
+ g.setTransform(DPR,0,0,DPR,0,0);g.clearRect(0,0,W,H);
+ const cam=D.cam,y0=cam,y1=cam+H,feet=D.depth*PX,tx=W/2,hw=Math.min(40,W*.14);
+ g.save();g.translate(0,-cam);
+ // katmanlar
+ for(let i=0;i<LAYERS.length;i++){const a=Math.max(10,LAYERS[i][0]*PX),b=i+1<LAYERS.length?LAYERS[i+1][0]*PX:1e9;if(b<y0||a>y1)continue;
+  g.fillStyle=LAYERS[i][2];g.fillRect(0,Math.max(a,y0),W,Math.min(b,y1)-Math.max(a,y0));
+  if(a>=y0-20&&a<=y1){g.fillStyle='rgba(0,0,0,.25)';g.fillRect(0,a,W,3);g.fillStyle='rgba(255,240,220,.75)';g.font='700 12px Rubik,sans-serif';g.textAlign='left';g.textBaseline='top';g.fillText(LAYERS[i][1]+' · '+LAYERS[i][0]+' m',8,a+6)}}
+ // süslemeler
+ const CH_=70;for(let k=Math.max(1,Math.floor(y0/CH_));k<=Math.ceil(y1/CH_);k++){
+  for(let j=0;j<3;j++){const r1=hf(k*7+j),r2=hf(k*13+j*5),x=r1*W,y=k*CH_+r2*CH_;if(y<12)continue;
+   g.fillStyle='rgba(0,0,0,.18)';g.beginPath();g.ellipse(x,y,3+r2*5,2+r1*3,r1*3,0,7);g.fill()}
+  const r=hf(k*3.3),x=hf(k*9.1)*(W-30)+15,y=k*CH_+hf(k*4.7)*50,m=y/PX;
+  if(r<.12&&m<60){g.strokeStyle='#d98a8a';g.lineWidth=3;g.beginPath();g.moveTo(x,y);g.bezierCurveTo(x+8,y-6,x+12,y+6,x+20,y);g.stroke()}
+  else if(r<.2){g.fillStyle='#e8dcc4';g.fillRect(x-9,y-2,18,4);g.beginPath();g.arc(x-9,y-2,3,0,7);g.arc(x-9,y+2,3,0,7);g.arc(x+9,y-2,3,0,7);g.arc(x+9,y+2,3,0,7);g.fill()}
+  else if(r<.27){g.strokeStyle='rgba(240,225,200,.7)';g.lineWidth=2;g.beginPath();for(let t=0;t<12;t+=.3)g.lineTo(x+Math.cos(t)*t*.9,y+Math.sin(t)*t*.9);g.stroke()}
+  else if(r<.33&&m>200){g.fillStyle=hf(k)<.5?'#8be9ff':'#d98bff';g.beginPath();g.moveTo(x,y-10);g.lineTo(x+6,y);g.lineTo(x,y+8);g.lineTo(x-6,y);g.fill()}
+  else if(r<.37){g.fillStyle='#e6b422';g.beginPath();g.arc(x,y,4,0,7);g.fill()}
+  else if(r<.42&&m<150){g.fillStyle='#5f6670';g.fillRect(0,y,W*.35,7);g.fillStyle='#4b5159';g.fillRect(W*.35-4,y-2,6,11)}
+ }
+ drawCell();
+ // tünel
+ if(feet>1){const st=14,bot=feet+4,i0=Math.max(0,Math.floor(y0/st)),i1=Math.ceil(Math.min(bot,y1+st)/st);
+  if(i1>=i0){g.fillStyle='#1a110c';g.beginPath();g.moveTo(tx-hw-hf(i0)*7,i0*st);
+   for(let i=i0;i<=i1;i++)g.lineTo(tx-hw-hf(i)*7,Math.min(i*st,bot));
+   g.quadraticCurveTo(tx,bot+14,tx+hw+hf(i1+500)*7,Math.min(i1*st,bot));
+   for(let i=i1;i>=i0;i--)g.lineTo(tx+hw+hf(i+500)*7,Math.min(i*st,bot));g.closePath();g.fill();
+   const gr=g.createLinearGradient(tx-hw,0,tx+hw,0);gr.addColorStop(0,'rgba(0,0,0,.4)');gr.addColorStop(.5,'rgba(90,60,40,.35)');gr.addColorStop(1,'rgba(0,0,0,.4)');
+   g.fillStyle=gr;g.fillRect(tx-hw,Math.max(0,y0),hw*2,bot-Math.max(0,y0));
+   for(let b=Math.max(160,Math.ceil(y0/160)*160);b<bot-80&&b<y1;b+=160){g.fillStyle='#7a5230';g.fillRect(tx-hw-6,b,hw*2+12,8);g.fillStyle='#634224';g.fillRect(tx-hw-2,b+8,6,40);g.fillRect(tx+hw-4,b+8,6,40)}
+   g.strokeStyle='#cdb38a';g.lineWidth=2;g.beginPath();g.moveTo(tx+hw-10,0);g.lineTo(tx+hw-10+Math.sin(now/700)*2,bot-12);g.stroke()}
+ }else{g.fillStyle='#3a3d44';g.fillRect(tx-18,0,36,3)}
+ // hırsız
+ const gold=D.cur&&D.cur.tier===5;
+ if(gold){const rg=g.createRadialGradient(tx,feet-40,5,tx,feet-40,110);rg.addColorStop(0,'rgba(255,215,80,.55)');rg.addColorStop(1,'rgba(255,215,80,0)');g.fillStyle=rg;g.fillRect(tx-120,feet-160,240,240)}
+ drawGhosts(g,tx,hw,now);
+ drawThief(g,{...CH[sel.ch],name:S.race?myName():CH[sel.ch].name},tx-6,feet,Math.min(78,H*.16),pickA,{t:now,gold,happy:!!D.cur});
+ for(const q of D.parts){g.globalAlpha=Math.max(0,Math.min(1,q.l*2));g.fillStyle=q.c;if(q.g){g.save();g.translate(q.x,q.y);g.rotate(now/200);g.fillRect(-q.s/2,-q.s/2,q.s,q.s);g.restore()}else g.fillRect(q.x,q.y,q.s,q.s)}
+ g.globalAlpha=1;g.restore();
+}
+
+function updateHud(){
+ $('depth').textContent=Math.round(D.depth).toLocaleString('tr')+' m';
+ $('layer').textContent=D.depth<.5?'Hücre zemini':layerAt(D.depth)[1];
+ const n=D.queue.length+(D.cur?1:0);$('q').hidden=!n;
+ if(n){$('qn').textContent=D.queue.length?'Sırada '+D.queue.length+' kazı':'Kazıyor…';
+  const sig=(D.cur?D.cur.tier:'')+'|'+D.queue.map(x=>x.tier).join();
+  if($('qc').dataset.s!==sig){$('qc').dataset.s=sig;$('qc').innerHTML=(D.cur?[D.cur]:[]).concat(D.queue).slice(0,24).map(x=>`<i style="--d:${TIERS[x.tier].c}"></i>`).join('')}}
+}
+
+function updateTimer(now,dt){
+ S.shown+=(S.score-S.shown)*Math.min(1,dt*7);if(Math.abs(S.score-S.shown)<1)S.shown=S.score;
+ $('score').textContent=Math.round(S.shown).toLocaleString('tr');
+ if(!S.running)return;
+ const left=Math.max(0,S.end-now),s=Math.ceil(left/1000);
+ $('secs').textContent=s;$('tbar').style.width=(left/300)+'%';
+ $('timer').classList.toggle('low',s<=5);
+ if(s<=5&&s!==S.lastTick&&s>0){S.lastTick=s;tick();MUS.bpm=140}
+ if(left<=0)endRound();
+}
+
+/* ---------- Özet ---------- */
+function story(m,name){
+ if(m<20)return[`Yakalandın`,`${name} yatağın altında minik bir çukur açtı. Gardiyan çukuru görünce güldü ve içine bir saksı çiçeği dikti.`];
+ if(m<100)return[`Kıl payı kaçamadın`,`${name} bahçe duvarının altına kadar ulaştı ama köpek Karabaş toprağın kokusunu aldı. Bir dahaki sefere daha nadir kelimeler!`];
+ if(m<300)return[`Kaçış başarılı`,`${name} eski kanalizasyon tüneline çıktı, şehrin kalabalığına karıştı. Kimse fark etmedi.`];
+ if(m<700)return[`Temiz bir kaçış`,`${name} terk edilmiş bir metro hattına daldı, son trenle sınıra kadar gitti. İz yok, şüphe yok.`];
+ if(m<1500)return[`Efsanevi kaçış`,`${name} yer altı nehrini buldu, kazmasından sal yaptı ve akıntıyla ülkeyi terk etti.`];
+ if(m<3000)return[`Manto turisti`,`${name} granit ve bazaltı geçip mantoya kadar indi. Polis aramayı bıraktı, jeologlar imza istiyor.`];
+ return[`Dünyanın öbür ucu`,`${name} gezegenin çekirdeğinden geçip öbür taraftan çıktı. Yeni Zelanda'da bir koyun "merhaba" dedi.`];
+}
+function showSummary(){
+ $('srace').hidden=!S.race;$('same').hidden=S.race;$('leave2').hidden=!S.race;$('again').textContent=S.race?'Lobiye dön':'Tekrar Oyna';
+ if(S.race)setTimeout(renderBoards,50);
+ const name=CH[sel.ch].name,[t,s]=story(S.meters,name);
+ $('stitle').textContent=t;$('sstory').textContent=s;
+ let best=null;for(const a of S.answers)if(!best||a.tier>best.tier)best=a;
+ const ok=S.answers.length,bad=S.rounds.reduce((x,r)=>x+r.bad,0);
+ $('sstats').innerHTML=[[S.score.toLocaleString('tr'),'Toplam puan'],[S.meters.toLocaleString('tr')+' m','Kazılan derinlik'],[best?esc(best.w):'Yok',best?'En nadir cevap · '+TIERS[best.tier].n:'En nadir cevap'],[ok+' / '+(ok+bad),'Doğru / denenen']].map(([b,s])=>`<div><b>${b}</b><span>${s}</span></div>`).join('');
+ const cnt=TIERS.map((_,i)=>S.answers.filter(a=>a.tier===i).length),mx=Math.max(1,...cnt);
+ $('stiers').innerHTML=TIERS.map((t,i)=>({t,i})).reverse().map(({t,i})=>`<div class="tr" style="--d:${t.c}"><span>${t.n}</span><div class="b"><i style="width:${cnt[i]/mx*100}%"></i></div><em>${cnt[i]}</em></div>`).join('');
+ $('srounds').innerHTML=S.rounds.map((r,i)=>`<tr><td>${i+1}</td><td>${esc(r.cat)}</td><td>${r.ok}</td><td>${r.score.toLocaleString('tr')}</td><td>${r.meters} m</td></tr>`).join('');
+ $('sum').hidden=false;$('sum').scrollTop=0;S.meters<100?sfx.lose():sfx.win();
+ requestAnimationFrame(drawSumScene);
+}
+function drawSumScene(){
+ const c=$('scv'),w=c.clientWidth,h=c.clientHeight,dpr=Math.min(2,devicePixelRatio||1);c.width=w*dpr;c.height=h*dpr;
+ const x=c.getContext('2d');x.setTransform(dpr,0,0,dpr,0,0);const caught=S.meters<100;
+ if(caught){x.fillStyle='#575c6b';x.fillRect(0,0,w,h);x.strokeStyle='#4a4e5c';x.lineWidth=2;for(let r=0;r*18<h;r++)for(let i=-(r%2)*22;i<w;i+=44)x.strokeRect(i+1,r*18+1,42,16)}
+ else{const gr=x.createLinearGradient(0,0,0,h);gr.addColorStop(0,'#101a3a');gr.addColorStop(1,'#3b2a5a');x.fillStyle=gr;x.fillRect(0,0,w,h);
+  x.fillStyle='#fff';for(let i=0;i<40;i++)x.fillRect(hf(i)*w,hf(i+50)*h*.6,1.6,1.6);x.fillStyle='#f4e7b0';x.beginPath();x.arc(w*.78,h*.2,h*.08,0,7);x.fill()}
+ x.fillStyle=caught?'#7c7f88':'#3c5a2c';x.fillRect(0,h*.82,w,h);
+ if(!caught){x.fillStyle='#1a110c';x.beginPath();x.ellipse(w*.3,h*.84,w*.12,h*.035,0,0,7);x.fill()}
+ drawThief(x,CH[sel.ch],w*.5,h*.84,h*.55,caught?1:-1.6,{happy:!caught,t:1000});
+ if(caught){x.fillStyle='#2a2d36';for(let i=0;i<7;i++)x.fillRect(i*w/6-4,0,8,h);x.fillRect(0,h*.12,w,8)}
+}
+function resetStep3(){$('go').hidden=false;$('host').hidden=false;$('joinb').hidden=true}
+$('again').onclick=()=>{$('sum').hidden=true;$('game').hidden=true;
+ if(S.race&&RR){view='lobby';$('lobby').hidden=false;renderLobby();return}
+ $('setup').hidden=false;view='setup';resetStep3();step(1)};
+$('leave2').onclick=leaveRace;
+$('same').onclick=()=>{startGame()};
+
+
+/* ---------- P2P yarış (Claude dışında barındırılan sürüm için, PeerJS) ---------- */
+let PJ=null;
+function loadPeer(){if(window.Peer||window.peerjs)return Promise.resolve();if(PJ)return PJ;
+ PJ=new Promise((res,rej)=>{const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/peerjs@1.5.5/dist/peerjs.min.js';s.onload=res;s.onerror=()=>{PJ=null;rej(new Error('PeerJS yüklenemedi'))};document.head.append(s)});return PJ}
+function p2pRoom(){return{kind:'p2p',presence:async()=>{},peers:()=>[],onPeers:()=>()=>{},join:(code,host)=>p2pJoin(code,host)}}
+async function p2pJoin(code,host){
+ await loadPeer();const P=window.Peer||(window.peerjs&&window.peerjs.Peer);
+ const hostId='tunelkacis-kz-'+code,peer=host?new P(hostId):new P();
+ let myId=null,pres={},conn=null;const conns=new Map(),others=new Map(),hs=[];
+ const snap=()=>{const me={peer:myId||'me',isMe:true,sameTab:true,kind:'viewer',guest:false,by:null,presence:pres,updatedAt:Date.now()};return Object.freeze([me,...others.values()])};
+ const fire=()=>{const ps=snap();hs.forEach(h=>{try{h({peers:ps,joined:[],left:[],updated:[]})}catch(e){}})};
+ const setOther=(id,p)=>{const o=others.get(id),js=JSON.stringify(p);if(o&&o._js===js)return;others.set(id,{peer:id,isMe:false,sameTab:false,kind:'viewer',guest:false,by:null,presence:p,updatedAt:Date.now(),_js:js})};
+ const bcast=()=>{const list=[{id:myId,p:pres},...[...others.values()].map(o=>({id:o.peer,p:o.presence}))];for(const c of conns.values())if(c.open)c.send({t:'all',list})};
+ await new Promise((res,rej)=>{const to=setTimeout(()=>rej(new Error('Bağlantı sunucusuna ulaşılamadı.')),12000);
+  peer.on('open',id=>{myId=id;clearTimeout(to);res()});
+  peer.on('error',e=>{clearTimeout(to);rej(new Error(e.type==='unavailable-id'?'Bu kod kullanımda.':e.type==='peer-unavailable'?'Bu kodla açık bir yarış bulunamadı.':'Bağlantı hatası: '+(e.type||'bilinmiyor')))})});
+ if(host){
+  peer.on('connection',c=>{conns.set(c.peer,c);
+   c.on('data',d=>{if(d&&d.t==='p'&&d.p&&typeof d.p==='object'){setOther(c.peer,d.p);fire();bcast()}});
+   c.on('close',()=>{conns.delete(c.peer);others.delete(c.peer);fire();bcast()});
+   c.on('open',bcast)});
+ }else{
+  conn=peer.connect(hostId,{reliable:true});
+  await new Promise((res,rej)=>{const to=setTimeout(()=>rej(new Error('Bu kodla açık bir yarış bulunamadı.')),12000);
+   conn.on('open',()=>{clearTimeout(to);res()});peer.on('error',e=>{clearTimeout(to);rej(new Error(e.type==='peer-unavailable'?'Bu kodla açık bir yarış bulunamadı.':'Bağlantı hatası.'))})});
+  conn.on('data',d=>{if(!d||d.t!=='all'||!Array.isArray(d.list))return;const seen=new Set();
+   for(const x of d.list){if(!x||x.id===myId||!x.p||typeof x.p!=='object')continue;seen.add(x.id);setOther(x.id,x.p)}
+   for(const id of[...others.keys()])if(!seen.has(id))others.delete(id);fire()});
+  conn.on('close',()=>{others.clear();fire()});
+ }
+ return{
+  presence:async p=>{pres={...pres,...p};for(const k in p)if(p[k]===null)delete pres[k];if(host){bcast();fire()}else{if(conn&&conn.open)conn.send({t:'p',p:pres});fire()}},
+  peers:snap,
+  onPeers:h=>{hs.push(h);setTimeout(fire,0);return()=>{}},
+  leave:async()=>{try{conn&&conn.close();for(const c of conns.values())c.close()}catch(e){}peer.destroy()}
+ };
+}
+
+/* ---------- Canlı yarış (room) ---------- */
+let ROOM=null,RR=null;
+const NET={code:null,host:false,lastStart:0,T0:0,sync:'',ghost:new Map(),openN:0,lastBoard:0};
+const GAP=39000;
+const mulberry=a=>()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+const newCode=()=>Array.from({length:4},()=>'abcdefghjkmnpqrstuvwxyz23456789'[Math.random()*31|0]).join('');
+const myName=()=>($('pname').value.trim()||CH[sel.ch].name).slice(0,16);
+try{$('pname').value=localStorage.getItem('tk_name')||''}catch(e){}
+function setNoRoom(msg){$('rstat').textContent=msg;$('host').disabled=true;$('codef').hidden=true;$('races').innerHTML=''}
+(async()=>{
+ try{ROOM=window.claude&&window.claude.use?await window.claude.use('room'):null}catch(e){ROOM=null}
+ if(!ROOM){
+  if(!window.RTCPeerConnection){setNoRoom('Bu tarayıcı canlı yarışı desteklemiyor. Chrome, Safari ya da Firefox ile açmayı dene.');return}
+  ROOM=p2pRoom();$('host').disabled=false;$('codef').hidden=false;$('races').innerHTML='';
+  $('rstat').textContent='Arkadaşının yarış ekranındaki 4 harfli kodu yaz ve katıl. Kendi yarışını kurmak için kategori seçip 3. adımda "Canlı yarış kur"a bas.';return}
+ $('host').disabled=false;$('codef').hidden=false;$('rstat').textContent='Açık yarışlar aranıyor…';
+ ROOM.onPeers(renderRaces,()=>setNoRoom('Canlı yarış bağlantısı kurulamadı. Arkadaşın sayfaya davetli ve giriş yapmış olmalı.'));
+ setTimeout(renderRaces,2500);
+})();
+function renderRaces(){
+ if(!ROOM||ROOM.kind==='p2p')return;
+ const list=ROOM.peers().filter(p=>!p.isMe&&p.presence&&p.presence.open&&typeof p.presence.open.code==='string');
+ $('rstat').textContent=list.length?'Bir yarışa dokun ve karakterini seçip katıl:':'Şu an açık yarış yok. Sen kur (3. adımda "Canlı yarış kur"), arkadaşın buradan ya da kodla katılsın.';
+ $('races').innerHTML=list.map(p=>{const o=p.presence.open;return `<button class="race" data-code="${esc(String(o.code))}" ${o.started?'disabled':''}><b>${esc(String(o.name||'Biri'))}</b><span>${esc(String(o.cat||''))} · ${+o.rounds||1} tur · ${+o.n||1} oyuncu${o.started?' · başladı':''}</span><i>Kod: ${esc(String(o.code).toUpperCase())}</i></button>`}).join('');
+}
+function askJoin(code){if(!/^[a-z0-9]{4}$/.test(code))return;sel.join=code;step(3);$('sel3').innerHTML='Yarış kodu: <b>'+esc(code.toUpperCase())+'</b> · karakterini seç ve katıl';$('go').hidden=true;$('host').hidden=true;$('joinb').hidden=false;$('joinb').disabled=!sel.ch}
+$('races').onclick=e=>{const b=e.target.closest('.race');if(b&&!b.disabled)askJoin(b.dataset.code)};
+$('codef').onsubmit=e=>{e.preventDefault();askJoin($('codein').value.trim().toLowerCase())};
+$('host').onclick=()=>enterRace(newCode(),true);
+$('joinb').onclick=()=>enterRace(sel.join,false);
+async function enterRace(code,host){
+ ac();try{localStorage.setItem('tk_name',$('pname').value.trim())}catch(e){}
+ if(!ROOM||!sel.ch)return;
+ const btn=host?$('host'):$('joinb'),old=btn.textContent;btn.disabled=true;btn.textContent='Bağlanıyor…';
+ try{if(ROOM.kind==='p2p'){for(let i=0;;i++){try{RR=await ROOM.join(code,host);break}catch(e){if(host&&i<3&&/kullanımda/.test(e.message)){code=newCode();continue}throw e}}}else RR=await ROOM.join('kz-'+code)}catch(e){btn.disabled=false;btn.textContent=old;$('sel3').textContent=(e&&e.message&&ROOM.kind==='p2p'?e.message+' ':'')+'Yarışa bağlanılamadı, tekrar dene.';return}
+ btn.disabled=false;btn.textContent=old;
+ Object.assign(NET,{code,host,lastStart:0,sync:'',openN:0});
+ await RR.presence({name:myName(),ch:sel.ch,host,score:0,meters:0,round:0,done:false,gid:0,cfg:host?{cat:sel.cat,rounds:sel.rounds}:null}).catch(()=>{});
+ if(host)openAd(1,false);
+ RR.onPeers(onRace,()=>{});
+ view='lobby';$('setup').hidden=true;$('lobby').hidden=false;renderLobby();
+}
+function openAd(n,started){if(!ROOM||!NET.host)return;ROOM.presence({open:{code:NET.code,name:myName(),cat:catOf(sel.cat).name,rounds:sel.rounds,n,started}}).catch(()=>{})}
+const racers=()=>RR?RR.peers().filter(p=>p.kind==='viewer'&&p.presence&&typeof p.presence.name==='string'):[];
+function onRace(){
+ const ps=racers();
+ if(NET.host&&ps.length!==NET.openN){NET.openN=ps.length;openAd(ps.length,view==='game'&&!S.done)}
+ if(view==='lobby')renderLobby();
+ if(!NET.host){const h=ps.find(p=>p.presence.host&&!p.isMe),c=h&&h.presence.cfg;
+  if(c&&c.seed&&c.seed!==NET.lastStart&&(view==='lobby'||!$('sum').hidden)){
+   const off=h.updatedAt-(+c.sentAt||h.updatedAt);beginRace(c,off)}}
+}
+function renderLobby(){
+ const ps=racers(),h=ps.find(p=>p.presence.host),c=h&&h.presence.cfg;
+ const cat=c&&catOf(c.cat)?catOf(c.cat).name:'…';
+ $('lcode').textContent=(NET.code||'').toUpperCase();
+ $('linfo').textContent=c?`${cat} · ${+c.rounds||1} tur`:'Kurucu bekleniyor';
+ $('lplayers').innerHTML=ps.map(p=>{const k=CH[p.presence.ch]?p.presence.ch:'batuhan';return `<li><span class="dot" style="--d:${k==='batuhan'?'#a8724b':k==='sefer'?'#e6b088':'#f4cf45'}"></span><b>${esc(String(p.presence.name).slice(0,16))}</b> <span>${CH[k].name}${p.presence.host?' · kurucu':''}${p.isMe?' · sen':''}</span></li>`}).join('')||'<li>Bağlanıyor…</li>';
+ $('lstart').hidden=!NET.host;
+ $('lwait').textContent=NET.host?(ps.length>1?'Herkes hazırsa başlat!':ROOM.kind==='p2p'?'Bu kodu arkadaşına gönder; oyunu açıp ilk ekranda kodu yazarak katılır.':'Arkadaşın "Arkadaşının yarışına katıl" listesinden seni seçebilir ya da kodu yazabilir.'):(h?'Kurucu başlatınca yarış kendiliğinden başlar.':'Kurucu odadan ayrıldı.');
+}
+$('lstart').onclick=()=>{
+ ac();const seed=(Math.random()*2e9|0)+1,now=Date.now(),cfg={cat:sel.cat,rounds:sel.rounds,seed,startAt:now+6000,sentAt:now};
+ RR.presence({cfg,gid:seed,score:0,meters:0,round:0,done:false}).catch(()=>{});openAd(racers().length,true);beginRace(cfg,0);
+};
+$('lleave').onclick=leaveRace;
+function leaveRace(){
+ if(RR)RR.leave().catch(()=>{});RR=null;if(ROOM&&NET.host)ROOM.presence({open:null}).catch(()=>{});
+ NET.code=null;NET.host=false;S.race=false;sel.join=null;
+ $('lobby').hidden=true;$('sum').hidden=true;$('game').hidden=true;$('setup').hidden=false;view='setup';resetStep3();step(1);
+}
+function beginRace(c,off){
+ NET.lastStart=c.seed;sel.cat=CATS.some(x=>x.id===c.cat)||c.cat==='rand'?c.cat:'animals';sel.rounds=Math.min(10,Math.max(1,+c.rounds||1));
+ NET.T0=performance.now()+((+c.startAt)+off-Date.now());NET.ghost.clear();
+ $('lobby').hidden=true;startGame({race:true,seed:c.seed});
+}
+function syncRace(now){
+ if(!RR||!S.race)return;
+ const st=JSON.stringify([S.score,S.meters,S.round,!!S.done]);
+ if(st!==NET.sync&&now-(NET.lastPush||0)>350){NET.sync=st;NET.lastPush=now;RR.presence({score:S.score,meters:S.meters,round:S.round,done:!!S.done,gid:S.gid}).catch(()=>{})}
+ if(now-NET.lastBoard>500){NET.lastBoard=now;renderBoards()}
+}
+function standings(){return racers().filter(p=>p.isMe||p.presence.gid===S.gid).map(p=>p.isMe&&p.sameTab?{me:1,name:myName(),score:S.score,meters:S.meters,round:S.round,done:!!S.done,ch:sel.ch}:{me:0,name:String(p.presence.name).slice(0,16),score:+p.presence.score||0,meters:+p.presence.meters||0,round:+p.presence.round||0,done:!!p.presence.done,ch:p.presence.ch,peer:p.peer}).filter((x,i,a)=>!(x.me===0&&a.some(y=>y.me&&y.peer===x.peer))).sort((a,b)=>b.score-a.score)}
+function boardHTML(list,full){return list.map((p,i)=>`<li class="${p.me?'me':''}"><em>${i+1}</em><b>${esc(p.name)}${p.me?' (sen)':''}</b><span>${p.score.toLocaleString('tr')} p · ${p.meters} m${full?(p.done?' · bitirdi':' · oynuyor'):''}</span></li>`).join('')}
+function renderBoards(){
+ const l=standings();if(!l.length)return;
+ $('board').hidden=l.length<2;$('board').innerHTML=boardHTML(l);
+ const ib=$('iboard');if(ib)ib.innerHTML=boardHTML(l);
+ if(!$('sum').hidden){$('sracelist').innerHTML=boardHTML(l,1);const all=l.every(p=>p.done);$('swin').textContent=all?(l.length>1&&l[0].score===l[1].score?'Berabere!':l[0].me?'Kazandın!':'Kazanan: '+l[0].name):'Diğer oyuncular bitirmeyi bekliyor…'}
+}
+function drawGhosts(g,tx,hw,now){
+ if(!S.race||!RR)return;let i=0;
+ for(const p of racers()){if(p.isMe||p.presence.gid!==S.gid)continue;
+  const k=CH[p.presence.ch]?p.presence.ch:'emir',target=Math.max(0,+p.presence.meters||0);
+  let m=NET.ghost.get(p.peer);m=m===undefined?target:m+(target-m)*.04;NET.ghost.set(p.peer,m);
+  const side=i%2?1:-1,x=Math.max(22,Math.min(W-22,tx+side*(hw+30+Math.floor(i/2)*34))),y=m*PX;i++;
+  g.save();g.globalAlpha=.6;g.fillStyle='#120b07';if(y>2)g.fillRect(x-12,0,24,y+3);
+  drawThief(g,{...CH[k],name:String(p.presence.name).slice(0,12)},x,y,Math.min(46,H*.1),-1+Math.sin(now/300+i)*1.2,{t:now});g.restore()}
+}
+
+/* ---------- Ana döngü ---------- */
+let last=performance.now();
+function loop(now){const dt=Math.min(.05,(now-last)/1000);last=now;
+ if(view==='setup')drawPreviews(now);
+ else if(view==='game'){updateTimer(now,dt);updateDig(now,dt);drawWorld(now);updateHud();
+  if(S.race){syncRace(now);
+   if(!S.running&&!S.done&&S.round<sel.rounds){const st=NET.T0+S.round*GAP,left=st-now,el=$('icount');if(el)el.textContent=left>0?Math.ceil(left/1000):'';if(left<=0&&!$('inter').hidden)startRound(st)}}}
+ requestAnimationFrame(loop)}
+requestAnimationFrame(loop);
+}
+</script>
+</body>
+</html>
